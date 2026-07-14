@@ -1,0 +1,107 @@
+image: gradle:jdk21
+
+stages:
+    - build
+    - package
+    - test
+    - tag
+    - docs
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  DOCS_DIR: "public/docs"
+  
+
+cache:
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches
+
+build:
+    stage: build
+    script:
+        - ./gradlew build
+    artifacts:
+        name: "Gradle Artifacts from $CI_PROJECT_NAME on $CI_COMMIT_REF_SLUG"
+        paths:
+            - build/libs/*.jar
+        expire_in: 1 week
+        
+
+
+test:
+    stage: test
+    when: manual
+    script:
+        - ./gradlew test
+
+check:
+  allow_failure: true
+  stage: test
+  when: manual
+  image: gradle:9.1.0-jdk21
+  script:
+    - chmod a+x gradlew
+    - ./gradlew clean build
+    - ./gradlew --warning-mode all --stacktrace sonar -Dsonar.projectKey=$SONAR_PROJECT -Dsonar.projectName=$SONAR_PROJECT -Dsonar.host.url=$SONAR_URL -Dsonar.token=$SONAR_TOKEN 
+  artifacts:
+      when: always
+      name: "Static code analysis for $CI_COMMIT_REF_SLUG"
+      paths:
+          - build/sonar/report-task.txt
+          - build/reports/problems/problems-report.html
+      expire_in: 1 day
+
+
+javadoc:
+    stage: docs
+    when : manual
+    script:
+        - ./gradlew clean javadoc
+        - mkdir -p $DOCS_DIR
+        - cp -r build/docs/javadoc/* $DOCS_DIR/
+    artifacts:
+        name: "JavaDoc Documentation"
+        paths:
+            - $DOCS_DIR/
+        expire_in: 1 week
+    
+
+container:
+    stage: package
+    image: $CI_REGISTRY/ict/images/alpine/ci:latest
+    variables:
+        BUILDAH_ISOLATION: chroot
+        IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
+    before_script:
+        - apk add --no-cache ca-certificates curl buildah fuse-overlayfs netavark
+        - buildah login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+        - buildah info
+    script:
+        - buildah build --tag $IMAGE_TAG -f Dockerfile
+        - buildah push --retry 3 $IMAGE_TAG
+
+
+add_tag:
+    stage: tag
+    before_script:
+        - apt-get update
+        - apt-get install -y git
+        - git config user.email "$CI_GIT_USER_EMAIL"
+        - git config user.name "$CI_GIT_USER_NAME"
+        - git fetch --tags
+    script: 
+        - LAST_TAG=$(git tag -l "1.0.*" | sort -V | tail -n 1)
+        - |
+            if [ -z "$LAST_TAG" ]; then
+                NEXT_TAG="1.0.0"
+                else
+                PATCH=${LAST_TAG##*.}
+                NEXT_PATCH=$((PATCH + 1))
+                NEXT_TAG="1.0.${NEXT_PATCH}"
+            fi
+
+        - git tag "$NEXT_TAG"
+        - git push origin "$NEXT_TAG"
+    rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'develop_b251'

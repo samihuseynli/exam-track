@@ -1,0 +1,214 @@
+@use "../util/" as *;
+
+
+.header {
+    flex-shrink: 0;
+    background-color: $grey-bg;
+    box-shadow: $greyShadow;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 2rem;
+
+    .navBar {
+
+        * {
+            color: $darkBlue;
+            font-size: $font-size3;
+        }
+
+        ul {
+            list-style: none;
+
+            li {
+                padding: 1rem;
+                cursor: pointer;
+            }
+        }
+
+        .primary-link {
+            &:hover {
+                text-decoration: underline;
+                transition: text-decoration 0.3s ease, color 0.3s ease;
+            }
+        }
+    }
+}
+
+@include breakpoint-above("medium") {
+    .header {
+        position: relative;
+        justify-content: space-between;
+
+        .navBar,
+        .navBar>ul {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+    }
+
+    .menu,
+    .nav-logo {
+        display: none;
+    }
+
+    .header-logo {
+        display: inline-block;
+
+        img {
+            @include size(9rem, auto);
+        }
+    }
+}
+
+
+@include breakpoint-below("medium") {
+
+
+    /* Top header bar – always visible */
+    .header {
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        justify-content: space-between;
+    }
+
+
+
+    /* Toggle button (hamburger / close) */
+    .menu {
+        display: inline-flex;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+
+        .menu-icon {
+            @include size(2.5rem);
+        }
+
+        .menu-icon.close {
+            display: none;
+            z-index: 15;
+        }
+    }
+
+    /* Sidebar menu */
+    .navBar {
+        display: none; // js will display when open
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 5rem;
+        align-items: center;
+        text-align: center;
+        gap: 1.25rem;
+
+        position: fixed;
+        top: 0; // start at very top
+        left: 0;
+        height: 100vh;
+        width: 15rem;
+        max-width: 80vw;
+        background-color: $grey-bg;
+        box-shadow: $greyShadow;
+        z-index: 9;
+    }
+
+    .navBar.is-open {
+        display: flex;
+
+        .nav-logo {
+            display: inline-block;
+            position: fixed;
+            bottom: 0;
+            left: 2.5rem;
+
+            img {
+                @include size(6.5rem, auto);
+            }
+        }
+    }
+
+    .header-logo {
+        display: inline-block;
+        position: relative;
+        right: 0;
+        top: 0;
+
+
+        img {
+            @include size(8rem, auto);
+            display: block;
+            padding: 0.5rem 0.5rem 0 0;
+        }
+    }
+
+}
+
+.user-menu {
+    position: relative;
+    color: $darkBlue;
+
+}
+
+.user-toggle {
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: $grey-bg;
+    border-radius: 6px;
+    box-shadow: $greyShadow;
+    padding: 0.5rem;
+    list-style: none;
+    min-width: 150px;
+
+    display: none;
+    /* hidden by default */
+
+    li {
+        padding: 0; // Reset padding from navBar ul li
+    }
+}
+
+.user-info {
+    font-weight: 600;
+    border-bottom: $border;
+    margin-bottom: 0.25rem;
+    padding: 0 0.25rem;
+}
+
+.user-dropdown.show {
+    display: block;
+}
+
+.user-dropdown a,
+.user-dropdown form button {
+    background: none;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    color: $darkBlue;
+    display: block;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        color: $lightBlue;
+    }
+}

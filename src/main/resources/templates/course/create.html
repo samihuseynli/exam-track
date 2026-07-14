@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title layout:fragment="title">Add Course</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container container--narrow">
+
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0">Add New Course</h1>
+			</div>
+
+			<form th:action="@{/u/course/create}"
+				  th:object="${courseForm}"
+				  method="post"
+				  class="form">
+
+				<!-- Abbreviation -->
+				<div class="field form__field form__row">
+					<label class="label form__label">Abbreviation</label>
+					<div class="control form__control">
+						<input class="input form__input" type="text" th:field="*{abbreviation}" required>
+					</div>
+				</div>
+
+				<p class="help is-danger"
+				   th:if="${#fields.hasErrors('abbreviation')}"
+				   th:each="err : ${#fields.errors('abbreviation')}"
+				   th:text="${err}">
+				</p>
+
+				<!-- Name -->
+				<div class="field form__field form__row">
+					<label class="label form__label">Name</label>
+					<div class="control form__control">
+						<input class="input form__input" type="text" th:field="*{name}" required>
+					</div>
+				</div>
+
+				<p class="help is-danger"
+				   th:if="${#fields.hasErrors('name')}"
+				   th:each="err : ${#fields.errors('name')}"
+				   th:text="${err}">
+				</p>
+
+				<!-- Actions -->
+				<div class="btn-menu page-actions form__actions">
+
+					<button class="btn pos" type="submit" aria-label="Create course">
+						<img th:src="@{/images/btn/save.svg}"
+							 src="../../static/images/btn/save.svg"
+							 alt=""
+							 aria-hidden="true">
+						Add Course
+					</button>
+
+					<a th:href="@{/u/course/}"
+					   class="btn neutral"
+					   role="button"
+					   aria-label="Cancel">
+						<img th:src="@{/images/btn/cancel.svg}"
+							 src="../../static/images/btn/cancel.svg"
+							 alt=""
+							 aria-hidden="true">
+						Cancel
+					</a>
+
+				</div>
+
+			</form>
+		</div>
+	</div>
+</body>
+</html>

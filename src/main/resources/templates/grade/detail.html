@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title>Grade Details</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container">
+
+			<!-- Title + Back -->
+			<section class="main-section">
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Grade Details</h1>
+
+					<div class="page-titlebar__actions">
+						<a th:if="${grade.course != null}"
+							th:href="@{/u/course/{id}/(id=${grade.course.id})}"
+							class="page-actions btn single back" role="button">
+							<img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+								aria-hidden="true">
+							Back
+						</a>
+
+						<a th:if="${grade.exam != null}"
+							th:href="@{/u/exam/{id}/(id=${grade.exam.id})}"
+							class="page-actions btn single back" role="button">
+							<img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+								aria-hidden="true">
+							Back
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<div th:if="${grade_updated}" class="notification is-success is-light">
+				Grade was successfully updated.
+			</div>
+
+
+			<!-- Details -->
+			<section>
+				<div class="details grade">
+					<table>
+						<tbody>
+							<tr>
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/date.svg}"
+										src="../../static/images/details/date.svg" alt="" aria-hidden="true">
+									DATE
+								</th>
+								<td th:text="${#temporals.format(grade.date, 'yyyy-MM-dd HH:mm')}"></td>
+							</tr>
+
+							<tr class="detail-row detail-row--wrap">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/course.svg}"
+										src="../../static/images/details/course.svg" alt="" aria-hidden="true">
+									CONTEXT
+								</th>
+								<td>
+									<span th:if="${grade.course != null}">
+										Course:
+										<a th:href="@{/u/course/{id}/(id=${grade.course.id})}"
+											th:text="${grade.course.name}"></a>
+									</span>
+									<span th:if="${grade.exam != null}">
+										Exam:
+										<a th:href="@{/u/exam/{id}/(id=${grade.exam.id})}"
+											th:text="${grade.exam.description}"></a>
+									</span>
+								</td>
+							</tr>
+
+							<tr>
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/grade.svg}"
+										src="../../static/images/details/grade.svg" alt="" aria-hidden="true">
+									VALUE
+								</th>
+								<td th:utext="${grade.getGradeStringValue()} ?: '—'"></td>
+							</tr>
+
+							<tr class="detail-row detail-row--wrap">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/description.svg}"
+										src="../../static/images/details/description.svg" alt="" aria-hidden="true">
+									DESCRIPTION
+								</th>
+								<td class="is-clipped grade-description" th:text="${grade.description} ?: '—'"></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Actions -->
+				<div class="btn-menu page-actions">
+					<a th:href="@{/u/grade/{id}/edit(id=${grade.id})}" class="btn pos" role="button">
+						<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg" alt=""
+							aria-hidden="true">
+						Edit Grade
+					</a>
+
+					<form th:action="@{/u/grade/{id}/delete(id=${grade.id})}" method="post" onsubmit="return getDeleteConfirmation('grade')">
+						<button class="btn neg" type="submit">
+							<img th:src="@{/images/btn/delete.svg}" src="../../static/images/btn/delete.svg" alt=""
+								aria-hidden="true">
+							Delete Grade
+						</button>
+					</form>
+				</div>
+			</section>
+
+		</div>
+	</div>
+</body>
+</html>

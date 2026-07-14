@@ -1,0 +1,49 @@
+@use "sass:map";
+
+@mixin col-widths($widths...) {
+	$index: 1;
+
+	@each $width in $widths {
+		col:nth-child(#{$index}) {
+			width: $width;
+		}
+
+		$index: $index + 1;
+	}
+}
+
+// Breakpoints
+$breakpoints-above: (
+	"small": 701px,
+	"medium": 900px,
+	"large": 1201px,
+	"xlarge": 1401px
+);
+
+$breakpoints-below: (
+	"small": 700px,
+	"medium": 899.98px,
+	"large": 1200px
+);
+
+// Mixin: Above (min-width)
+@mixin breakpoint-above($size) {
+  @media (min-width: map.get($breakpoints-above, $size)) {
+    @content;
+  }
+}
+
+// Mixin: Below (max-width)
+@mixin breakpoint-below($size) {
+  @media (max-width: map.get($breakpoints-below, $size)) {
+    @content;
+  }
+}
+
+// Mixin: Between (range)
+@mixin breakpoint-between($lower, $upper) {
+  @media (min-width: map.get($breakpoints-above, $lower)) and
+         (max-width: map.get($breakpoints-below, $upper)) {
+    @content;
+  }
+}

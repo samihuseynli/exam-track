@@ -1,0 +1,50 @@
+// Colors
+// basic
+$darkBlue: hsl(238, 60%, 32%);
+$lightBlue: hsla(219, 100%, 64%, 1);
+$grey-bg: hsla(0, 0%, 94%, 1);
+$greyShadow: 0 3px 7px hsla(0, 0%, 0%, 0.5);
+$greyShadowCol: hsla(0, 0%, 0%, 0.5);
+$blueShadow: hsla(221, 100%, 69%, 0.2);
+$red: hsl(0, 100%, 36%);
+
+// Texts
+$orange-heading: hsla(34, 100%, 45%, 1);
+$orange-hero: hsla(34, 100%, 61%, 1);
+$black: hsla(0, 0%, 0%,1);
+$white: hsla(0, 0%, 100%, 1);
+$cyan: hsla(174, 100%, 40%, 1);
+$text-darkGrey: hsl(235, 8%, 27%);
+$text-darkBlue: rgba(27, 30, 110, 1);
+
+// buttons
+$lightBlue-unselected: hsla(219, 100%, 64%, 0.6);
+$lightBlue-selected: hsla(219, 100%, 64%,1);
+$lightOrange-btn: hsla(31, 100%, 61%, 1);
+$darkOrange-hover-btn: hsla(34, 100%, 41%, 1);
+$lightBlue-pos-btn: hsla(219, 100%, 64%, 1);
+$darkBlue-pos-btn: hsla(238, 68%, 44%, 1);
+$orange-neg-btn: hsl(11, 94%, 61%);
+$red-neg-btn: hsla(9, 100%, 36%, 1);
+$grey-neutral-btn: hsl(0, 0%, 53%);
+$blue-hero-btn: hsla(207, 100%, 87%,1);
+$lightPurple-btn: hsl(257, 62%, 63%);
+$darkPurple-btn: hsl(268, 52%, 49%);
+
+// tables and forms
+$blue-tb-header: hsla(219, 100%, 64%, 0.23);
+$grey-tb-row: hsla(0, 0%, 85%, 0.4);
+$orange-select-row: hsla(34, 100%, 41%, 1);
+$darkGrey: hsla(0, 0%, 33%, 1);
+$lightGrey: hsla(223, 32%, 91%,1);
+$red-warning: hsl(0, 100%, 44%);
+$green-success: hsl(122, 60%, 35%);
+// popups
+$grey-popup-bg: hsla(0, 0%, 0%, 0.27);
+
+//grades
+$grades-selected: rgb(40, 115, 254);
+$grades-unselected:rgba(98, 153, 255, 0.6);
+
+// border for subsection
+$border: 1px solid rgba(0, 0, 0, 0.08);

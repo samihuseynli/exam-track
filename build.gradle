@@ -1,0 +1,110 @@
+buildscript {
+	repositories {
+		mavenCentral()
+	}
+
+	dependencies {
+		classpath 'org.liquibase:liquibase-core:4.26.0'
+		
+	}
+}
+
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.4.2'
+	id 'io.spring.dependency-management' version '1.1.7'
+	id 'org.liquibase.gradle' version '3.0.1'
+	id "org.sonarqube" version "7.0.1.6134"
+}
+
+
+sonar {
+  properties {
+    property "sonar.projectKey", "exam-track"
+    property "sonar.projectName", "exam-track"
+    property "sonar.qualitygate.wait", true
+  }
+}
+
+javadoc {
+	destinationDir = file("$buildDir/docs/javadoc")
+	title = "${project.name} ${project.version} API Documentation"
+	options.memberLevel = JavadocMemberLevel.PUBLIC
+	options.encoding = 'UTF-8'
+	options.addStringOption('Xdoclint:none', '-quiet')
+	include '**/*.java'
+}
+
+group = 'examtrack'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.bouncycastle:bcprov-jdk18on:1.80'
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.session:spring-session-core'
+	implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+	implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:3.3.0'
+	implementation("org.mnode.ical4j:ical4j:4.1.1")
+	runtimeOnly 'org.postgresql:postgresql'
+	implementation 'org.liquibase:liquibase-core'
+	compileOnly 'org.projectlombok:lombok:1.18.34'
+	annotationProcessor 'org.projectlombok:lombok:1.18.34'
+	 // Live reload & fast frontend iteration
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.security:spring-security-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+	liquibaseRuntime 'org.liquibase:liquibase-core:4.26.0'
+	liquibaseRuntime 'info.picocli:picocli:4.6.1'
+	liquibaseRuntime 'org.liquibase.ext:liquibase-hibernate6:4.31.0'
+	liquibaseRuntime 'javax.xml.bind:jaxb-api:2.3.1'
+	liquibaseRuntime sourceSets.main.output
+}
+
+configurations {
+	liquibaseRuntime.extendsFrom runtimeClasspath
+}
+
+liquibase {
+	activities {
+		def springProperties = new Properties()
+		file('src/main/resources/application.properties').withInputStream { springProperties.load(it) }
+
+		main {
+			url springProperties.getProperty('spring.datasource.url')
+			username springProperties.getProperty('spring.datasource.username')
+			password springProperties.getProperty('spring.datasource.password')
+			referenceUrl "hibernate:spring:${group}.model.entity?dialect=org.hibernate.dialect.PostgreSQLDialect&hibernate.physical_naming_strategy=org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy&hibernate.implicit_naming_strategy=org.hibernate.boot.model.naming.ImplicitNamingStrategyJpaCompliantImpl"
+			changelogFile "db/changelog/db.changelog-main.xml"
+			searchPath "${project.projectDir}/src/main/resources"
+		}
+	}
+
+	jvmArgs "-Duser.dir=${project.projectDir}/src/main/resources"
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+tasks.named('diffChangelog') {
+	dependsOn classes
+}
+tasks.named("bootRun") {
+    sourceResources sourceSets.main
+}

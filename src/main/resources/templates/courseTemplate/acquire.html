@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="'Acquire ' + ${courseTemplateAcquireForm.getCourseForm().name}">Acquire</title>
+
+	<script th:inline="javascript">
+		/*<![CDATA[*/
+		function addExamTemplateEntry() {
+			const tbody = document.getElementById("examTableBody");
+			const index = tbody.rows.length; // next index
+			const row = document.createElement("tr");
+			const courseId = '[[${courseId}]]';
+
+			// resolves correctly with context path
+			const deleteIcon = /*[[@{/images/actions/delete.svg}]]*/ "/images/actions/delete.svg";
+
+			row.innerHTML = `
+                <td>
+                    <input class="input" type="datetime-local" name="examForms[${index}].date" required>
+                    <input type="hidden" name="examForms[${index}].courseId" value="${courseId}">
+                </td>
+
+                <td>
+                    <input class="input" type="text" name="examForms[${index}].description" placeholder="Description">
+                </td>
+
+                <td class="actions-column">
+                    <div class="actions-wrapper">
+                        <button type="button" class="action-button delete" onclick="deleteExamTemplateEntry(this)">
+                            <img src="${deleteIcon}" alt="" aria-hidden="true"> Delete
+                        </button>
+                    </div>
+                </td>
+            `;
+
+			tbody.appendChild(row);
+		}
+
+		function deleteExamTemplateEntry(btn) {
+			const row = btn.closest("tr");
+			if (row) row.remove();
+			renumberFields();
+		}
+
+		function renumberFields() {
+			const rows = document.querySelectorAll('#examTableBody tr');
+			rows.forEach((row, i) => {
+				row.querySelectorAll('input').forEach(input => {
+					// Replace occurrences like examForms[0] with examForms[i]
+					input.name = input.name.replace(/examForms\[\d+\]/, `examForms[${i}]`);
+				});
+			});
+		}
+		/*]]>*/
+	</script>
+</head>
+
+<body>
+<div layout:fragment="page-content">
+	<div class="container container--narrow">
+
+		<!-- Add the "form" class so your app.css selectors (.form .input, etc.) apply -->
+		<form class="form"
+			  th:action="@{|/u/courseTemplate/acquire|}"
+			  method="post"
+			  th:object="${courseTemplateAcquireForm}">
+
+			<!-- ===== COURSE FORM (MAIN SECTION) ===== -->
+			<section class="main-section">
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Course Details</h1>
+				</div>
+
+				<div class="box form-box">
+					<fieldset class="form-fieldset course-details">
+
+						<!-- Abbreviation -->
+						<div class="form__row form__field">
+							<label class="form__label">Abbreviation</label>
+							<div class="form__control control">
+								<input class="input form__input"
+									   type="text"
+									   th:field="*{courseForm.abbreviation}"
+									   required>
+
+								<p class="help is-danger"
+								   th:if="${#fields.hasErrors('courseForm.abbreviation')}"
+								   th:each="err : ${#fields.errors('courseForm.abbreviation')}"
+								   th:text="${err}">
+								</p>
+							</div>
+						</div>
+
+						<!-- Course Name -->
+						<div class="form__row form__field">
+							<label class="form__label">Course Name</label>
+							<div class="form__control control">
+								<input class="input form__input"
+									   type="text"
+									   th:field="*{courseForm.name}"
+									   required>
+
+								<p class="help is-danger"
+								   th:if="${#fields.hasErrors('courseForm.name')}"
+								   th:each="err : ${#fields.errors('courseForm.name')}"
+								   th:text="${err}">
+								</p>
+							</div>
+						</div>
+
+					</fieldset>
+				</div>
+			</section>
+
+			<!-- ===== EXAM TEMPLATE FORMS (SUBSECTION) ===== -->
+			<section class="sub-section">
+				<div class="box form-box">
+					<div class="page-titlebar">
+						<h2 class="title is-4 mb-0">Edit Exam Templates</h2>
+
+						<div class="page-titlebar__actions">
+							<button type="button" class="page-actions btn single add" onclick="addExamTemplateEntry()">
+								<img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt="" aria-hidden="true">
+								Add Exam Template
+							</button>
+						</div>
+					</div>
+
+					<fieldset class="form-fieldset exam-templates">
+						<table class="list-table exam-templates-table">
+							<thead>
+							<tr>
+								<th>Date</th>
+								<th>Description</th>
+								<th class="actions-column">Actions</th>
+							</tr>
+							</thead>
+
+							<tbody id="examTableBody">
+
+							<tr th:each="examTemplate, iterStat : *{examForms}">
+
+								<td>
+									<input class="input"
+										   type="datetime-local"
+										   th:field="*{examForms[__${iterStat.index}__].date}"
+										   required>
+
+									<input type="hidden"
+										   th:field="*{examForms[__${iterStat.index}__].courseId}">
+
+									<!-- ✅ DATE ERRORS -->
+									<p class="help is-danger"
+									   th:if="${#fields.hasErrors('examForms[' + iterStat.index + '].date')}"
+									   th:each="err : ${#fields.errors('examForms[' + iterStat.index + '].date')}"
+									   th:text="${err}">
+									</p>
+								</td>
+
+								<td>
+									<input class="input"
+										   type="text"
+										   th:field="*{examForms[__${iterStat.index}__].description}"
+										   placeholder="Description">
+
+									<!-- ✅ DESCRIPTION ERRORS (if any) -->
+									<p class="help is-danger"
+									   th:if="${#fields.hasErrors('examForms[' + iterStat.index + '].description')}"
+									   th:each="err : ${#fields.errors('examForms[' + iterStat.index + '].description')}"
+									   th:text="${err}">
+									</p>
+								</td>
+
+								<td class="actions-column">
+									<div class="actions-wrapper">
+										<button type="button"
+												class="action-button delete"
+												onclick="deleteExamTemplateEntry(this)">
+											<img th:src="@{/images/actions/delete.svg}" alt="" aria-hidden="true">
+											Delete
+										</button>
+									</div>
+								</td>
+
+							</tr>
+
+							</tbody>
+
+						</table>
+					</fieldset>
+				</div>
+			</section>
+
+			<!-- ===== SUBMIT ===== -->
+			<div class="page-titlebar">
+				<div class="page-titlebar__actions">
+					<button type="submit" class="page-actions btn single add">
+						Create Course
+					</button>
+				</div>
+			</div>
+
+		</form>
+
+	</div>
+</div>
+</body>
+
+</html>

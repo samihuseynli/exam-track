@@ -1,0 +1,138 @@
+@use "../util/" as *;
+
+/* Generic form wrapper you can reuse everywhere */
+.form {
+    max-width: 50rem;
+    font-size: $font-size3;
+
+    /* spacing */
+    .form__field {
+        margin-bottom: 1.25rem;
+    }
+
+    .form__label {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: $darkBlue;
+        font-weight: $font-weight-bold;
+    }
+
+    /* type row (label + tabs) */
+    .form__type-row {
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .form__label--inline {
+        margin-bottom: 0;
+        font-weight: $font-weight-bold !important;
+    }
+
+    /* label + field inline row (label + input in one line) */
+    .form__row {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+
+        .form__label {
+            flex: 0 0 12rem;
+            /* label column width */
+            margin-bottom: 0;
+            line-height: 2.6rem;
+            /* aligns nicely with input height */
+            color: $darkBlue;
+        }
+
+        .form__control {
+            flex: 1 1 auto;
+            /* field stretches */
+            min-width: 0;
+        }
+    }
+
+    /* Stack on smaller screens */
+    @include breakpoint-below("large") {
+        .form__row {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.5rem;
+
+            .form__label {
+                flex: 0 0 auto;
+                line-height: normal;
+                margin-bottom: 0.35rem;
+            }
+        }
+    }
+
+    /* make controls full width */
+    .form__control,
+    .form__input,
+    .form__textarea {
+        width: 100%;
+    }
+
+    /* Inputs (dark blue look) */
+    .input {
+        border: 1.5px solid $darkBlue;
+        border-radius: 5px;
+        box-shadow: $greyShadow;
+        color: $darkBlue;
+
+        padding: 0 1.25rem;
+        height: 2.6rem;
+
+
+        &::placeholder {
+            color: $darkGrey;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $lightBlue-selected;
+            box-shadow: 0 0 0 3px $blueShadow;
+        }
+    }
+
+    /* Textarea to match input */
+    .textarea {
+        border: 1.5px solid $darkBlue;
+        border-radius: 5px;
+        box-shadow: $greyShadow;
+
+        color: $darkBlue;
+
+        padding: 0.9rem 1.25rem;
+        width: 100%;
+
+        resize: vertical;
+        /* stretchable */
+        min-height: 3.25rem;
+        /* default */
+        line-height: 1.4;
+
+        &::placeholder {
+            color: $darkGrey;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: $lightBlue-selected;
+            box-shadow: 0 0 0 3px $blueShadow;
+        }
+    }
+
+    /* actions row */
+    .form__actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 0.25rem;
+    }
+
+    .form__btn {
+        text-decoration: none;
+    }
+}

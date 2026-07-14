@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title>Home</title>
+</head>
+
+<body>
+<div layout:fragment="page-content" class="page-content">
+	<section class=hero>
+		<div class="inner">
+			<div class="text">
+				<h1 class="home title"><span class="highlight">Studying</span> is now much<br>easier with <span
+					class="highlight">ExamTrack</span></h1>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aliquid quod dignissimos esse enim
+					sint quis illo earum possimus totam excepturi.</p>
+				<button class="btn orange"><a href="#info">Learn More</a></button>
+			</div>
+			<div class="img">
+				<img th:src="@{/images/hero.webp}" src="../static/images/hero.webp" alt="ExamTrack Student">
+			</div>
+		</div>
+
+	</section>
+	<section class="info" id="info">
+		<div class="inner">
+			<div class="text">
+				<h2>All-In-One <span class="highlight">Study Tool</span></h2>
+				<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellat, tenetur? Lorem ipsum dolor
+					sit
+					amet consectetur adipisicing.</p>
+			</div>
+			<div class="cards-layout">
+				<section class="card">
+					<img th:src="@{/images/goal-index.svg}" src="../static/images/goal-index.svg" alt="icon">
+					<h3>Set and Achieve High Goals</h3>
+					<p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore possimus minima corporis
+						maiores
+						adipisci at illum ratione!</p>
+				</section>
+				<section class="card">
+					<img th:src="@{/images/exam-index.svg}" src="../static/images/exam-index.svg" alt="icon">
+					<h3>Track exam dates and progress</h3>
+					<p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore possimus minima corporis
+						maiores
+						adipisci at illum ratione!</p>
+				</section>
+				<section class="card">
+					<img th:src="@{/images/courses-index.svg}" src="../static/images/courses-index.svg" alt="icon">
+					<h3>Record courses and their topics</h3>
+					<p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Labore possimus minima corporis
+						maiores
+						adipisci at illum ratione!</p>
+				</section>
+			</div>
+		</div>
+
+	</section>
+</div>
+</body>
+
+</html>

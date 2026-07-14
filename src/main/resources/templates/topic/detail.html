@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title th:text="${topic.title} + ' - Topic Details'"></title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container">
+
+			<!-- Title + Back -->
+			<section class="main-section">
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Topic Details</h1>
+
+					<div class="page-titlebar__actions">
+						<a th:href="@{/u/exam/{id}/(id=${topic.getExam().id})}" class="page-actions btn single back"
+							role="button">
+							<img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+								aria-hidden="true">
+							Back
+						</a>
+					</div>
+				</div>
+
+				<div th:if="${topic_updated}" class="notification is-success is-light">
+					Topic was successfully updated.
+				</div>
+			</section>
+
+			<!-- Details -->
+			<section>
+				<div class="details topic">
+					<table>
+						<tbody>
+							<tr>
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/course.svg}"
+										src="../../static/images/details/course.svg" alt="" aria-hidden="true">
+									TITLE
+								</th>
+								<td th:text="${topic.title}"></td>
+							</tr>
+
+							<tr>
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/exam.svg}"
+										src="../../static/images/details/exam.svg" alt="" aria-hidden="true">
+									EXAM
+								</th>
+								<td th:text="${topic.exam.course.name}"></td>
+							</tr>
+
+							<tr class="detail-row detail-row--wrap">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/description.svg}"
+										src="../../static/images/details/description.svg" alt="" aria-hidden="true">
+									DESCRIPTION
+								</th>
+								<td th:text="${topic.description} ?: '—'"></td>
+							</tr>
+
+							<tr>
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/grade.svg}"
+										src="../../static/images/details/grade.svg" alt="" aria-hidden="true">
+									PROGRESS
+								</th>
+								<td th:text="${topic.progress + '%'}"></td>
+							</tr>
+
+							<!-- GOAL row -->
+							<tr class="detail-row detail-row--wrap blue-row">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/date.svg}"
+										src="../../static/images/details/date.svg" alt="" aria-hidden="true">
+									GOAL
+								</th>
+								<td>
+									<div class="goal-value"
+										th:text="${topic.goal == null ? 'N/A' : (#temporals.format(topic.goal.getStart(), 'yyyy-MM-dd HH:mm') + ' - ' + #temporals.format(topic.goal.getEnd(), 'yyyy-MM-dd HH:mm'))}">
+									</div>
+
+									<div class="btn-menu goal-actions">
+										<a th:if="${topic.goal == null}"
+											th:href="@{/u/topic/{id}/goal/create(id=${topic.id})}" class="btn pos"
+											role="button">
+											<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg"
+												alt="" aria-hidden="true">
+											Set goal
+										</a>
+
+										<a th:if="${topic.goal != null}"
+											th:href="@{/u/goal/{id}/edit(id=${topic.goal.id})}" class="btn pos"
+											role="button">
+											<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg"
+												alt="" aria-hidden="true">
+											Change goal
+										</a>
+
+										<form th:if="${topic.goal != null}"
+											th:action="@{/u/goal/{id}/delete(id=${topic.goal.id})}" method="post"
+											style="display:inline;" onsubmit="return getRemoveConfirmation('goal');">
+											<button class="btn neg" type="submit">
+												<img th:src="@{/images/btn/delete.svg}"
+													src="../../static/images/btn/delete.svg" alt="" aria-hidden="true">
+												Remove goal
+											</button>
+										</form>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div th:if="${goal_created}" class="notification is-success is-light">
+					Goal was successfully set.
+				</div>
+				<div th:if="${goal_updated}" class="notification is-success is-light">
+					Goal was successfully updated.
+				</div>
+				<div th:if="${goal_deleted}" class="notification is-success is-light">
+					Goal was successfully removed.
+				</div>
+
+				<br>
+
+				<!-- Topic actions -->
+				<div class="btn-menu page-actions">
+					<a th:href="@{/u/topic/{id}/edit(id=${topic.id})}" class="btn pos" role="button">
+						<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg" alt=""
+							aria-hidden="true">
+						Edit
+					</a>
+
+					<form th:action="@{/u/topic/{id}/delete(id=${topic.id})}" method="post" style="display:inline;"
+						  onsubmit="return getDeleteConfirmation('topic')">
+						<button class="btn neg" type="submit">
+							<img th:src="@{/images/btn/delete.svg}" src="../../static/images/btn/delete.svg" alt=""
+								aria-hidden="true">
+							Delete
+						</button>
+					</form>
+				</div>
+			</section>
+
+		</div>
+	</div>
+</body>
+
+</html>

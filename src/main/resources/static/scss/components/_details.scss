@@ -1,0 +1,87 @@
+@use "../util/" as *;
+
+.details {
+    border: 2px solid $darkBlue;
+    box-shadow: $greyShadow;
+    background: none;
+    padding: 18px 22px;
+    margin: 20px 0;
+    max-width: 50rem;
+
+
+    table {
+        width: 100%;
+    }
+
+    tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px; // spacing between rows like in the screenshot
+
+        tr {
+            display: flex;
+            align-items: center;
+        }
+
+
+        th {
+            flex: 0 0 25%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            text-transform: uppercase;
+            font-weight: $font-weight-bold;
+            font-size: $font-size3;
+            color: $darkBlue;
+            letter-spacing: 0.02em;
+        }
+
+        td {
+            flex: 1;
+            font-size: $font-size3;
+            font-weight: $font-weight-med;
+            color: $darkBlue;
+        }
+
+        tr.blue-row {
+            background: color-mix(in srgb, $lightBlue 20%, transparent);
+            border-radius: 6px;
+            padding: 10px 12px;
+        }
+
+        tr.grade td {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        @include breakpoint-below("medium") {
+            gap: 20px;
+
+            tr {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+
+            th {
+                flex-basis: auto;
+            }
+        }
+    }
+
+    .detail-icon {
+        @include size(1.5rem);
+        flex: 0 0 22px;
+    }
+
+    .detail-meta {
+        margin-left: 12px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        opacity: 0.65;
+    }
+}

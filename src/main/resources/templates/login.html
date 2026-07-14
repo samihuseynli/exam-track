@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{auth-layout}">
+
+<head>
+	<title>Log In</title>
+</head>
+
+<body>
+<section layout:fragment="page-content" class="auth-container">
+	<div class="auth-img">
+		<img th:src="@{/images/login-large.webp}"
+			 src="../static/images/login-large.webp"
+			 th:srcset="|@{/images/login-small.webp} 720w,
+                 @{/images/login-medium.webp} 1920w,
+                 @{/images/login-large.webp} 3840w|"
+			 sizes="100vw"
+			 alt="ExamTrack"
+			 loading="lazy">
+	</div>
+	<div class="content">
+		<main>
+			<h1 class="title">Welcome to <span class="highlight">ExamTrack!</span></h1>
+			<div class="login auth-btn">
+				<a class="log" th:href="@{/login}">Login</a>
+				<a class="reg" th:href="@{/signup}">Register</a>
+			</div>
+		</main>
+
+		<div class="auth-form">
+			<p>Please enter your username and password:</p>
+			<div th:if="${loginError}" class="notification is-danger">Invalid credentials.</div>
+			<div th:if="${logout}" class="notification is-success">You have been logged out.</div>
+			<div th:if="${registered}" class="notification is-success">Registration successful. You can
+				now log in.
+			</div>
+			<form th:action="@{/login}" method="post">
+				<div class="field">
+					<label class="label">Username</label>
+					<div class="control has-icons-left">
+						<input class="input" type="text" name="username" autofocus="autofocus">
+						<span class="icon is-small is-left">
+								<i class="fas fa-user"></i>
+							</span>
+					</div>
+				</div>
+				<div class="field">
+					<label class="label">Password</label>
+					<div class="control has-icons-left">
+						<input class="input" type="password" name="password">
+						<span class="icon is-small is-left">
+								<i class="fas fa-lock"></i>
+							</span>
+					</div>
+				</div>
+				<div class="field">
+					<p class="control">
+						<button class="btn orange" type="submit">Log In</button>
+					</p>
+				</div>
+			</form>
+		</div>
+	</div>
+</section>
+</body>
+
+</html>

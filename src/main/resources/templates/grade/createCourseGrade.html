@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Add Course Grade</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container container--narrow">
+
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0">Add Course Grade</h1>
+			</div>
+
+
+			<form th:action="@{/u/course/{id}/grade/create(id=${course.id})}"
+				th:object="${gradeForm}"
+				method="post"
+				class="grades-btn form grade-form">
+
+				<div th:if="${#fields.hasGlobalErrors()}" class="notification is-danger">
+					<ul>
+						<li th:each="err : ${#fields.globalErrors()}" th:text="${err}"></li>
+					</ul>
+				</div>
+
+				<!-- TABS ROW -->
+				<div class="type-row form__type-row">
+					<label class="label type-label form__label form__label--inline">Type:</label>
+
+					<div class="grade-tabs">
+						<button type="button" class="grade active" data-target="grade-section">Grades</button>
+						<button type="button" class="grade" data-target="points-section">Points</button>
+						<button type="button" class="grade" data-target="evaluation-section">Evaluation</button>
+					</div>
+				</div>
+
+				<!-- SECTION: Grade -->
+				<div id="grade-section" class="type-section active">
+					<div class="field form__field form__field--grade">
+						<label for="grade" class="label form__label">Grade (A, B, C, D, E, F)</label>
+						<div class="control form__control">
+							<input type="text" th:field="*{grade}" class="input form__input grade-input" id="grade" maxlength="1" required/>
+						</div>
+						<p th:if="${#fields.hasErrors('grade')}" th:errors="*{grade}" class="help is-danger"></p>
+					</div>
+				</div>
+
+				<!-- SECTION: Points -->
+				<div id="points-section" class="type-section">
+					<div class="field form__field form__field--points">
+						<label for="points" class="label form__label">Points</label>
+						<div class="control form__control">
+							<input type="number" th:field="*{points}" class="input form__input grade-input" id="points" min="0" required/>
+						</div>
+						<p th:if="${#fields.hasErrors('points')}" th:errors="*{points}" class="help is-danger"></p>
+					</div>
+				</div>
+
+				<!-- SECTION: Evaluation -->
+				<div id="evaluation-section" class="type-section">
+					<div class="field form__field form__field--evaluation">
+						<label class="label form__label">Passed</label>
+						<div class="radio-group">
+							<label><input type="radio" th:field="*{passed}" class="grade-input" value="true" required> Passed</label>
+							<label><input type="radio" th:field="*{passed}" class="grade-input" value="false" required> Failed</label>
+						</div>
+						<p th:if="${#fields.hasErrors('passed')}" th:errors="*{passed}" class="help is-danger"></p>
+					</div>
+				</div>
+
+				<!-- Date (Required) -->
+				<div class="field form__field form__row form__field--date">
+					<label for="date" class="label form__label">Date and Time</label>
+					<div class="control form__control">
+						<input type="datetime-local" th:field="*{date}" class="input form__input" id="date" required />
+					</div>
+				</div>
+				<p th:if="${#fields.hasErrors('date')}" th:errors="*{date}" class="help is-danger"></p>
+
+				<!-- Description (Optional) -->
+				<div class="field form__field form__row form__field--description">
+					<label for="description" class="label form__label">Description</label>
+					<div class="control form__control">
+						<textarea th:field="*{description}" class="textarea form__textarea" id="description" rows="3"></textarea>
+					</div>
+				</div>
+				<p th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="help is-danger"></p>
+
+				<!-- Actions -->
+				<div class="btn-menu page-actions form__actions">
+					<button class="btn pos" type="submit" aria-label="Add grade">
+						<img th:src="@{/images/btn/save.svg}" src="../../static/images/btn/save.svg" alt=""
+							aria-hidden="true">
+						Add Grade
+					</button>
+
+					<a th:href="@{/u/course/{id}/(id=${course.id})}" class="btn neutral" role="button"
+						aria-label="Cancel">
+						<img th:src="@{/images/btn/cancel.svg}" src="../../static/images/btn/cancel.svg" alt=""
+							aria-hidden="true">
+						Cancel
+					</a>
+				</div>
+
+			</form>
+		</div>
+	</div>
+
+	<script src="../../static/js/grades.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title th:text="${courseTemplate.abbreviation} + ' - Course Template Details'"></title>
+</head>
+
+<body>
+<div layout:fragment="page-content">
+	<div class="container course-details-page">
+
+		<!-- TOP ROW: Details  -->
+		<div class="flex-container top-section">
+
+			<!-- COURSE TEMPLATE DETAILS (left) -->
+			<section class="details-block main-section main-content">
+
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Course Template Details</h1>
+
+					<div class="page-titlebar__actions">
+						<a th:href="@{/u/institution/{id}/(id=${courseTemplate.institution.id})}" class="page-actions btn single back" role="button">
+							<img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+								 aria-hidden="true">
+							Back
+						</a>
+					</div>
+				</div>
+
+				<div th:if="${course_template_edited}" class="notification is-success is-light">
+					Course template details were successfully saved.
+				</div>
+
+				<div class="details course">
+					<table>
+						<tbody>
+						<tr>
+							<th>
+								<img class="detail-icon" th:src="@{/images/details/course.svg}"
+									 src="../../static/images/details/course.svg" alt="" aria-hidden="true">
+								ABBREVIATION
+							</th>
+							<td th:text="${courseTemplate.abbreviation}"></td>
+						</tr>
+
+						<tr class="detail-row detail-row--wrap">
+							<th>
+								<img class="detail-icon" th:src="@{/images/details/description.svg}"
+									 src="../../static/images/details/description.svg" alt="" aria-hidden="true">
+								NAME
+							</th>
+							<td th:text="${courseTemplate.name}"></td>
+						</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Actions -->
+				<div class="btn-menu page-actions">
+					<a th:href="@{/u/courseTemplate/{id}/edit(id=${courseTemplate.id})}" class="btn pos" role="button">
+						<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg" alt=""
+							 aria-hidden="true">
+						Edit
+					</a>
+
+					<form th:action="@{/u/courseTemplate/{id}/delete(id=${courseTemplate.id})}" method="post"
+						  style="display:inline;"  onsubmit="return getDeleteConfirmation('course template')">
+						<button type="submit" class="btn neg">
+							<img th:src="@{/images/btn/delete.svg}" src="../../static/images/btn/delete.svg"
+								 alt="" aria-hidden="true">
+							Delete
+						</button>
+					</form>
+				</div>
+
+			</section>
+		</div>
+
+		<!-- EXAMS TEMPLATES (full width below) -->
+		<section class="exams-block sub-section exams-full">
+
+			<div class="page-titlebar">
+				<h2 class="title is-2 mb-0">Course Exam Templates</h2>
+
+				<div class="page-titlebar__actions">
+					<a th:href="@{/u/courseTemplate/{id}/examTemplate/create(id=${courseTemplate.getId()})}"
+					   class="page-actions btn single add" role="button">
+						<img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt=""
+							 aria-hidden="true">
+						Create Exam Template
+					</a>
+				</div>
+			</div>
+
+			<div th:if="${exam_template_deleted}" class="notification is-success is-light">
+				Exam template was successfully deleted.
+			</div>
+
+			<br>
+
+			<div th:if="${#lists.isEmpty(examTemplates)}" class="notification is-light">
+				You haven’t entered any exams yet.
+			</div>
+
+			<div th:if="${!#lists.isEmpty(examTemplates)}">
+				<table class="list-table course-details exam">
+					<colgroup>
+						<col class="id">
+						<col class="date">
+						<col class="actions">
+					</colgroup>
+
+					<thead>
+					<tr>
+						<th>ID</th>
+						<th>Date</th>
+						<th class="actions-column">Actions</th>
+					</tr>
+					</thead>
+
+					<tbody>
+					<tr th:each="examTemplate : ${examTemplates}">
+						<td th:text="${examTemplate.getId()}"></td>
+						<td th:text="${#temporals.format(examTemplate.date, 'yyyy-MM-dd HH:mm')}"></td>
+
+						<td class="actions-column">
+							<div class="actions-wrapper">
+								<a class="action-button view" th:href="@{/u/examTemplate/{id}/(id=${examTemplate.id})}">
+									<img th:src="@{/images/actions/search.svg}" alt=""> Details
+								</a>
+							</div>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+			</div>
+
+		</section>
+
+	</div>
+</div>
+
+</body>
+
+</html>

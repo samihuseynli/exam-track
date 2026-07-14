@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title>Exam Details</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container">
+
+			<!-- ===== MAIN SECTION: Exam Details ===== -->
+			<section class="main-section">
+
+				<!-- Exam Details title + Back button -->
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Exam Details</h1>
+
+					<div class="page-titlebar__actions">
+						<a th:href="@{/u/course/{id}/(id=${exam.getCourse().id})}" class="page-actions btn single back"
+							role="button">
+							<img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+								aria-hidden="true">
+							Back
+						</a>
+					</div>
+				</div>
+
+				<div th:if="${exam_edited}" class="notification is-success is-light">
+					Exam details successfully saved.
+				</div>
+
+				<div class="details exam">
+					<table>
+						<tbody>
+							<tr>
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/date.svg}"
+										src="../../static/images/details/date.svg" alt="" aria-hidden="true">
+									DATE
+								</th>
+								<td th:text="${#temporals.format(exam.date, 'yyyy-MM-dd HH:mm')}"></td>
+							</tr>
+
+							<tr>
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/course.svg}"
+										src="../../static/images/details/course.svg" alt="" aria-hidden="true">
+									COURSE
+								</th>
+								<td th:text="${exam.course.name}"></td>
+							</tr>
+
+							<tr class="detail-row detail-row--wrap">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/description.svg}"
+										src="../../static/images/details/description.svg" alt="" aria-hidden="true">
+									DESCRIPTION
+								</th>
+								<td th:text="${exam.description} ?: '—'"></td>
+							</tr>
+
+							<tr class="blue-row detail-row detail-row--wrap">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/grade.svg}"
+										src="../../static/images/details/grade.svg" alt="" aria-hidden="true">
+									GRADE
+								</th>
+
+								<td>
+									<div class="grade-value">
+										<span
+											th:utext="${exam.grade == null ? 'N/A' : exam.grade.getGradeStringValue()} ?: '—'"></span>
+										<span th:if="${exam.grade!=null}" class="detail-meta"
+											th:text="${#temporals.format(exam.grade.getDate(), 'yyyy-MM-dd HH:mm')}"></span>
+									</div>
+
+									<div class="btn-menu grade-actions">
+										<a th:if="${exam.grade == null}"
+											th:href="@{/u/exam/{id}/grade/create(id=${exam.id})}" class="btn pos"
+											role="button">
+											<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg"
+												alt="" aria-hidden="true">
+											Add grade
+										</a>
+
+										<a th:if="${exam.grade != null}"
+											th:href="@{/u/grade/{id}/(id=${exam.grade.id})}" class="btn pos"
+											role="button">
+											<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg"
+												alt="" aria-hidden="true">
+											Grade details
+										</a>
+									</div>
+								</td>
+							</tr>
+
+						</tbody>
+					</table>
+				</div>
+
+				<div th:if="${grade_created}" class="notification is-success is-light">
+					Grade was successfully added.
+				</div>
+				<div th:if="${grade_updated}" class="notification is-success is-light">
+					Grade was successfully updated.
+				</div>
+				<div th:if="${grade_deleted}" class="notification is-success is-light">
+					Grade was successfully removed.
+				</div>
+				<br>
+
+				<!-- Exam actions -->
+				<div class="btn-menu page-actions">
+					<a th:href="@{/u/exam/{id}/edit(id=${exam.id})}" class="btn pos" role="button">
+						<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg" alt=""
+							aria-hidden="true">
+						Edit
+					</a>
+
+					<form th:action="@{/u/exam/{id}/delete(id=${exam.id})}" method="post" style="display:inline;"  onsubmit="return getDeleteConfirmation('exam')">
+						<button class="btn neg" type="submit">
+							<img th:src="@{/images/btn/delete.svg}" src="../../static/images/btn/delete.svg" alt=""
+								aria-hidden="true">
+							Delete
+						</button>
+					</form>
+				</div>
+
+			</section>
+
+			<!-- ===== SUB SECTION: Topics ===== -->
+			<section class="sub-section">
+
+				<div class="page-titlebar page-titlebar--topics">
+					<h2 class="title is-4 mb-0">Topics</h2>
+
+					<div class="page-titlebar__actions">
+						<a th:href="@{/u/exam/{id}/topic/create(id=${exam.getId()})}"
+							class="page-actions btn single add" role="button">
+							<img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt=""
+								aria-hidden="true">
+							Add New
+						</a>
+					</div>
+				</div>
+
+				<div th:if="${topic_deleted}" class="notification is-success is-light">
+					Topic was successfully deleted.
+				</div>
+
+				<br>
+
+				<div th:if="${#lists.isEmpty(exam.topics)}" class="notification is-light">
+					No topics added for this exam.
+				</div>
+
+				<table class="list-table exam-topics" th:if="${!#lists.isEmpty(exam.topics)}">
+					<colgroup>
+						<col class="title">
+						<col class="progress">
+						<col class="actions">
+					</colgroup>
+
+					<thead>
+						<tr>
+							<th>Title</th>
+							<th>Progress (%)</th>
+							<th class="actions-column">Actions</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr th:each="topic : ${exam.topics}">
+							<td th:text="${topic.title}"></td>
+							<td th:class="'progress-cell progress-' + ${#numbers.formatInteger(topic.progress,0)}">
+								<div class="progress-bar">
+									<div class="progress-bar-fill"></div>
+								</div>
+								<span class="progress-value" th:text="${topic.progress + '%'}"></span>
+							</td>
+							<td class="actions-column">
+								<div class="actions-wrapper">
+									<a class="action-button view" th:href="@{/u/topic/{id}/(id=${topic.id})}">
+										<img th:src="@{/images/actions/search.svg}" alt="">Details
+									</a>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+
+			</section>
+
+		</div>
+	</div>
+</body>
+
+</html>

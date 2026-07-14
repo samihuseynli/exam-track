@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<meta charset="utf-8"/>
+	<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+	<title>User Profile</title>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+</head>
+<body>
+<div layout:fragment="page-content">
+	<div class="container">
+		<div class="profile-page">
+			<h1 class="title">User Profile</h1>
+			<div class="profile-sections">
+				<section class="card">
+					<h2 class="font-semibold">Account Information</h2>
+					<div class="info-row">
+						<span class="material-symbols-outlined">
+							account_circle
+						</span>
+						<span>Username:</span>
+						<span class="username" th:text="${username}">jessica.student</span>
+					</div>
+				</section>
+				<section class="card">
+					<h2 class="font-semibold">Timetable Sync</h2>
+					<div class="timetable-sync-content">
+						<div class="sync-info">
+							<span class="material-symbols-outlined">calendar_today</span>
+							<p>Use this link to sync your timetable with other calendar apps.</p>
+						</div>
+						<div class="ical-link-wrapper">
+							<input class="input" id="ical-link" readonly type="text" th:value="${icalUrl}"/>
+							<button class="btn-copy" onclick="copyLink()">
+								<span class="material-symbols-outlined">
+									content_copy
+								</span>
+								<span>Copy</span>
+							</button>
+							<button class="btn-regenerate" onclick="regenerateLink()">
+								<span class="material-symbols-outlined">
+									autorenew
+								</span>
+								<span>Regenerate</span>
+							</button>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+		<script th:inline="javascript">
+			function copyLink() {
+				const linkInput = document.getElementById('ical-link');
+				linkInput.select();
+				linkInput.setSelectionRange(0, 99999); // For mobile devices
+				navigator.clipboard.writeText(linkInput.value);
+			}
+
+			function regenerateLink() {
+				if (!confirm('Are you sure you want to regenerate your iCal link? The old link will stop working.')) {
+					return;
+				}
+
+				const url = /*[[@{/u/ical/regenerate}]]*/ '/u/ical/regenerate';
+
+				fetch(url)
+						.then(response => {
+							if (response.ok) {
+								return response.text();
+							}
+							throw new Error('Network response was not ok.');
+						})
+						.then(uuid => {
+							const linkInput = document.getElementById('ical-link');
+							const currentUrl = linkInput.value;
+							const lastSlashIndex = currentUrl.lastIndexOf('/');
+							linkInput.value = currentUrl.substring(0, lastSlashIndex + 1) + uuid;
+						})
+						.catch(error => {
+							console.error('Error:', error);
+							alert('Failed to regenerate link.');
+						});
+			}
+		</script>
+	</div>
+</div>
+</body>
+</html>

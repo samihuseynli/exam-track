@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title th:text="${course.abbreviation} + ' - Course Details'"></title>
+</head>
+
+<body>
+    <div layout:fragment="page-content">
+        <div class="container course-details-page">
+
+            <!-- TOP ROW: Details (left) + Grades (right) -->
+            <div class="flex-container top-section">
+
+                <!-- COURSE DETAILS (left) -->
+                <section class="details-block main-section main-content">
+
+                    <div class="page-titlebar">
+                        <h1 class="title is-1 mb-0">Course Details</h1>
+
+                        <div class="page-titlebar__actions">
+                            <a th:href="@{/u/course/}" class="page-actions btn single back" role="button">
+                                <img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+                                    aria-hidden="true">
+                                Back
+                            </a>
+                        </div>
+                    </div>
+
+                    <div th:if="${course_edited}" class="notification is-success">
+                        Course details were successfully saved.
+                    </div>
+
+					<div th:if="${course_acquired}" class="notification is-success">
+						Course was successfully acquired.
+					</div>
+
+                    <div class="details course">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <th>
+                                        <img class="detail-icon" th:src="@{/images/details/course.svg}"
+                                            src="../../static/images/details/course.svg" alt="" aria-hidden="true">
+                                        ABBREVIATION
+                                    </th>
+                                    <td th:text="${course.abbreviation}"></td>
+                                </tr>
+
+                                <tr class="detail-row detail-row--wrap">
+                                    <th>
+                                        <img class="detail-icon" th:src="@{/images/details/description.svg}"
+                                            src="../../static/images/details/description.svg" alt="" aria-hidden="true">
+                                        NAME
+                                    </th>
+                                    <td th:text="${course.name}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="btn-menu page-actions">
+                        <a th:href="@{/u/course/{id}/edit(id=${course.id})}" class="btn pos" role="button">
+                            <img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg" alt=""
+                                aria-hidden="true">
+                            Edit
+                        </a>
+
+                        <form th:action="@{/u/course/{id}/delete(id=${course.id})}" method="post"
+                            style="display:inline;"  onsubmit="return getDeleteConfirmation('course')">
+                            <button type="submit" class="btn neg">
+                                <img th:src="@{/images/btn/delete.svg}" src="../../static/images/btn/delete.svg"
+                                    alt="" aria-hidden="true">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </section>
+
+                <!-- COURSE GRADES (right) -->
+                <section class="grades-block sub-section sidebar">
+
+                    <div class="page-titlebar">
+                        <h2 class="title is-4 mb-0">Course Grades</h2>
+
+                        <div class="page-titlebar__actions">
+                            <a th:href="@{/u/course/{id}/grade/create(id=${course.id})}"
+                                class="page-actions btn single add" role="button">
+                                <img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt=""
+                                    aria-hidden="true">
+                                Add Grade
+                            </a>
+                        </div>
+                    </div>
+
+                    <div th:if="${grade_created}" class="notification is-success is-light">
+                        Grade was successfully saved.
+                    </div>
+
+                    <div th:if="${grade_updated}" class="notification is-success is-light">
+                        Grade was successfully updated.
+                    </div>
+
+                    <div th:if="${grade_deleted}" class="notification is-success is-light">
+                        Grade was successfully deleted.
+                    </div>
+
+					<br>
+
+                    <table class="list-table course-details grades mt-4" th:if="${!#lists.isEmpty(grades)}">
+                        <colgroup>
+                            <col class="grade">
+                            <col class="date">
+                            <col class="actions">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th>Grade</th>
+                                <th>Date</th>
+                                <th class="actions-column">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="grade : ${grades}">
+                                <td th:text="${grade.getGradeStringValue()}"></td>
+                                <td th:text="${#temporals.format(grade.date, 'yyyy-MM-dd HH:mm')}"></td>
+
+                                <td class="actions-column">
+                                    <div class="actions-wrapper">
+                                        <a class="action-button view" th:href="@{/u/grade/{id}/(id=${grade.id})}">
+                                            <img th:src="@{/images/actions/search.svg}" alt="">Details
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </section>
+
+            </div>
+
+            <!-- EXAMS (full width below) -->
+            <section class="exams-block sub-section exams-full">
+
+                <div class="page-titlebar">
+                    <h2 class="title is-2 mb-0">Course Exams</h2>
+
+                    <div class="page-titlebar__actions">
+                        <a th:href="@{/u/course/{id}/exam/create(id=${course.getId()})}"
+                            class="page-actions btn single add" role="button">
+                            <img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt=""
+                                aria-hidden="true">
+                            Add Exam
+                        </a>
+                    </div>
+                </div>
+
+                <div th:if="${exam_deleted}" class="notification is-success is-light">
+                    Exam was successfully deleted.
+                </div>
+
+				<br>
+
+                <div th:if="${#lists.isEmpty(exams)}" class="notification is-light">
+                    You haven’t entered any exams yet.
+                </div>
+
+                <div th:if="${!#lists.isEmpty(exams)}">
+                    <table class="list-table course-details exam">
+                        <colgroup>
+                            <col class="id">
+                            <col class="date">
+                            <col class="grade">
+                            <col class="actions">
+                        </colgroup>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Grade</th>
+                                <th class="actions-column">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="exam : ${exams}">
+                                <td th:text="${exam.getId()}"></td>
+                                <td th:text="${#temporals.format(exam.date, 'yyyy-MM-dd HH:mm')}"></td>
+                                <td th:text="${exam.grade != null ? exam.grade.getGradeStringValue() : 'N/A'}"></td>
+
+                                <td class="actions-column">
+                                    <div class="actions-wrapper">
+                                        <a class="action-button view" th:href="@{/u/exam/{id}/(id=${exam.id})}">
+                                            <img th:src="@{/images/actions/search.svg}" alt=""> Details
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

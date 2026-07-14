@@ -1,0 +1,130 @@
+@use "../util/" as *;
+
+.list-table {
+	margin: 1.5rem 0;
+	width: 100%;
+	border-collapse: collapse;
+	table-layout: auto;
+
+	// Outside border
+	border: 1px solid $grey-tb-row;
+	box-shadow: $greyShadow;
+
+	td,
+	th {
+		height: 100%;
+		color: $darkBlue;
+		text-align: left;
+		font-size: $font-size4;
+		font-weight: $font-weight-med;
+		padding: 1rem;
+		border-left: 0;
+		border-right: 0;
+
+		@include breakpoint-below("medium") {
+			font-size: $font-size3;
+		}
+	}
+
+
+	.actions-column {
+		text-align: center;
+
+		.actions-wrapper {
+			display: flex;
+			justify-content: center;
+			gap: 0.75rem;
+			height: 100%;
+			width: 100%;
+			padding: 1rem;
+		}
+	}
+
+	tbody>tr {
+		height: 3.5rem;
+
+		// Even rows
+		&:nth-child(even) {
+			background-color: $grey-tb-row;
+		}
+
+		// Odd rows
+		&:nth-child(odd) {
+			background-color: transparent;
+		}
+
+		td {
+			background: none;
+		}
+	}
+
+	thead {
+		background-color: $blue-tb-header;
+
+		th {
+			font-size: $font-size4;
+			font-weight: $font-weight-semibold;
+		}
+	}
+
+	&.course,
+	&.institution,
+	&.exam-topics {
+
+		// Hide intermediate columns on screens below medium
+		@include breakpoint-below("medium") {
+
+			// Hide all columns except first and last
+			th:not(:first-child):not(:last-child),
+			td:not(:first-child):not(:last-child) {
+				display: none;
+			}
+
+			// If you use <colgroup>, collapse intermediate cols
+			col:not(:first-child):not(:last-child) {
+				display: none;
+			}
+		}
+	}
+
+
+
+
+	&.course {
+		@include col-widths(25%, 50%, 25%);
+	}
+
+	&.upcoming-exam {
+		@include col-widths(20%, 30%, 30%, 20%);
+
+		@include breakpoint-below("medium") {
+
+			// Hide all columns except 1st, 3rd, and last
+			th:not(:first-child):not(:nth-child(3)):not(:last-child),
+			td:not(:first-child):not(:nth-child(3)):not(:last-child) {
+				display: none;
+			}
+
+			// If you use <colgroup>, collapse the hidden cols too
+			col:not(:first-child):not(:nth-child(3)):not(:last-child) {
+				display: none;
+			}
+		}
+	}
+
+	&.institution {
+		@include col-widths(25%, 50%, 25%);
+	}
+
+	&.exam-topics {
+		@include col-widths(20%, 40%, 20%, 20%);
+	}
+
+	&.course-details.grades {
+		@include col-widths(25%, 45%, 30%);
+	}
+
+	&.course-details.exam {
+		@include col-widths(10%, 45%, 15%, 30%);
+	}
+}

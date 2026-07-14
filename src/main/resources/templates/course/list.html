@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title>Courses</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container">
+
+			<!-- Title + Add New -->
+			<section class="main-section">
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Courses</h1>
+
+					<div class="page-titlebar__actions">
+						<a th:href="@{/u/course/create}" class="page-actions btn single add" role="button">
+							<img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt=""
+								aria-hidden="true">
+							Add New
+						</a>
+					</div>
+				</div>
+
+				<div th:if="${course_deleted}" class="notification is-success is-light">
+					Course was successfully deleted.
+				</div>
+			</section>
+
+			<!-- Table / empty state -->
+			<section>
+				<div th:if="${courses.isEmpty()}" class="notification is-striped is-light">
+					You didn’t create any courses yet.
+				</div>
+
+				<div th:unless="${courses.isEmpty()}">
+					<table class="list-table course">
+						<colgroup>
+							<col class="abbr">
+							<col class="name">
+							<col class="actions">
+						</colgroup>
+						<thead>
+							<tr>
+								<th>Abbr.</th>
+								<th>Name</th>
+								<th class="actions-column">Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="course : ${courses}">
+								<td th:text="${course.abbreviation}"></td>
+								<td th:text="${course.name}"></td>
+								<td class="actions-column">
+									<div class="actions-wrapper">
+										<a class="action-button view" th:href="@{/u/course/{id}/(id=${course.id})}">
+											<img th:src="@{/images/actions/search.svg}" alt=" "> View
+										</a>
+										<a class="action-button edit" th:href="@{/u/course/{id}/edit(id=${course.id})}">
+											<img th:src="@{/images/actions/edit.svg}" alt=" "> Edit
+										</a>
+										<form th:action="@{/u/course/{id}/delete(id=${course.id})}" method="post"  onsubmit="return getDeleteConfirmation('course')">
+											<button class="action-button delete" type="submit">
+												<img th:src="@{/images/actions/delete.svg}" alt=" "> Delete
+											</button>
+										</form>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+		</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+@use "../util/" as *;
+
+.container--narrow {
+  max-width: 60rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+.sub-section {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: $border;
+}

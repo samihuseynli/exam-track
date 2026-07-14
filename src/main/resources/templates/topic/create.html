@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title>Add Topic</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container container--narrow">
+
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0">Add Topic</h1>
+			</div>
+
+			<form th:action="@{/u/exam/{id}/topic/create(id=${exam.id})}"
+				th:object="${topicForm}"
+				method="post"
+				class="form">
+
+				<div class="field form__field form__row">
+					<label class="label form__label" for="title">Title</label>
+					<div class="control form__control">
+						<input id="title" class="input form__input" type="text" th:field="*{title}"
+							placeholder="Topic title" required />
+					</div>
+				</div>
+
+				<p class="help is-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+
+				<div class="field form__field form__row">
+					<label class="label form__label" for="description">Description (optional)</label>
+					<div class="control form__control">
+						<textarea id="description" class="textarea form__textarea" th:field="*{description}"
+							placeholder="Topic description"></textarea>
+					</div>
+				</div>
+
+				<p class="help is-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+
+				<div class="field form__field form__row">
+					<label class="label form__label" for="progress">Progress (%)</label>
+					<div class="control form__control">
+						<input id="progress" class="input form__input" type="number" min="0" max="100"
+							th:field="*{progress}" placeholder="0-100" required/>
+					</div>
+				</div>
+
+				<p class="help is-danger" th:if="${#fields.hasErrors('progress')}" th:errors="*{progress}"></p>
+
+				<div class="btn-menu page-actions form__actions">
+					<button class="btn pos" type="submit" aria-label="Add topic">
+						<img th:src="@{/images/btn/save.svg}" src="../../static/images/btn/save.svg" alt=""
+							aria-hidden="true">
+						Add Topic
+					</button>
+
+					<a th:href="@{/u/exam/{id}/(id=${exam.id})}" class="btn neutral" role="button" aria-label="Cancel">
+						<img th:src="@{/images/btn/cancel.svg}" src="../../static/images/btn/cancel.svg" alt=""
+							aria-hidden="true">
+						Cancel
+					</a>
+				</div>
+
+			</form>
+		</div>
+	</div>
+</body>
+</html>

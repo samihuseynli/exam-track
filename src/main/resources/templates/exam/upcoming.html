@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title>Upcoming Exams</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container">
+
+			<!-- Title row using your shared titlebar structure -->
+			<section class="main-section">
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Upcoming Exams</h1>
+				</div>
+
+				<p class="subtitle today">
+					<img class="detail-icon" th:src="@{/images/details/date.svg}"
+						src="../../static/images/details/date.svg" alt="" aria-hidden="true">
+					<strong>TODAY:</strong>
+					<span th:text="${#temporals.format(date, 'yyyy-MM-dd HH:mm')}"></span>
+				</p>
+			</section>
+
+			<section>
+				<div th:if="${exams.isEmpty()}" class="notification is-light">
+					<p>No upcoming exams.</p>
+				</div>
+
+				<div th:unless="${exams.isEmpty()}">
+					<table class="list-table upcoming-exam">
+						<colgroup>
+							<col class="abbr">
+							<col class="course">
+							<col class="date">
+							<col class="actions">
+						</colgroup>
+						<thead>
+							<tr>
+								<th>Abbr.</th>
+								<th>Course</th>
+								<th>Date</th>
+								<th class="actions-column">Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="exam : ${exams}">
+								<td th:text="${exam.course.abbreviation}"></td>
+								<td th:text="${exam.course.name}"></td>
+								<td th:text="${#temporals.format(exam.date, 'yyyy-MM-dd HH:mm')}"></td>
+								<td class="actions-column">
+									<div class="actions-wrapper">
+										<a class="action-button view" th:href="@{/u/exam/{id}/(id=${exam.id})}">
+											<img th:src="@{/images/actions/search.svg}" alt=" "> Details
+										</a>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+		</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Institutions</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content" class="page-content">
+		<div class="container">
+
+			<!-- Title + Add Institution (top) -->
+			<section class="main-section">
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0">Your Institutions</h1>
+
+					<div class="page-titlebar__actions">
+						<a sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+							th:href="@{/u/institution/create}" class="page-actions btn single add" role="button">
+							<img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt=""
+								aria-hidden="true">
+							Add Institution
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<div th:if="${institution_deleted}" class="notification is-success is-light">
+				Institution was successfully deleted.
+			</div>
+
+			<!-- Table -->
+			<section>
+				<table class="list-table institution">
+					<colgroup>
+						<col class="name">
+						<col class="description">
+						<col class="actions">
+					</colgroup>
+
+					<thead>
+						<tr>
+							<th>Name</th>
+							<th>Description</th>
+							<th class="actions-column">Actions</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr th:each="institution : ${institutions}">
+							<td th:text="${institution.name}">Institution Name</td>
+							<td th:text="${institution.description}" class="description">Description</td>
+
+							<td class="actions-column">
+								<div class="actions-wrapper">
+									<a class="action-button view" th:href="@{'/u/institution/' + ${institution.id} + '/'}">
+										<img th:src="@{/images/actions/search.svg}" alt=""> View
+									</a>
+
+									<a
+										sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+										th:if="${#authentication.principal != null and institution.owner.id == #authentication.principal.user.id}"
+										class="action-button edit" th:href="@{'/u/institution/' + ${institution.id} + '/edit'}">
+
+										<img th:src="@{/images/actions/edit.svg}" alt=""> Edit
+									</a>
+
+									<form
+										sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+										th:if="${#authentication.principal != null and institution.owner.id == #authentication.principal.user.id}"
+										th:action="@{'/u/institution/' + ${institution.id} + '/delete'}" method="post"
+										onsubmit="return confirm('Are you sure you want to delete this institution?');">
+
+										<input type="hidden" name="_method" value="delete" />
+										<button class="action-button delete" type="submit">
+											<img th:src="@{/images/actions/delete.svg}" alt=""> Delete
+										</button>
+									</form>
+								</div>
+							</td>
+						</tr>
+
+						<tr th:if="${#lists.isEmpty(institutions)}">
+							<td colspan="5" class="empty">No institutions found.</td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+		</div>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="'Edit ' + ${institution.name}">Edit Institution</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content" class="page-content">
+		<div class="container container--narrow">
+
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0" th:text="'Edit Institution: ' + ${institution.name}">Edit Institution</h1>
+			</div>
+
+			<!-- EDIT FORM -->
+			<form id="institutionEditForm"
+				th:action="@{'/u/institution/' + ${institution.id} + '/edit'}"
+				th:object="${institutionForm}"
+				method="post"
+				class="form">
+
+				<div class="field form__field form__row">
+					<label for="name" class="label form__label">Name</label>
+					<div class="control form__control">
+						<input type="text" id="name" class="input form__input" th:field="*{name}"
+							placeholder="Institution name" required>
+					</div>
+				</div>
+				<p class="help is-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+				<div class="field form__field form__row">
+					<label for="description" class="label form__label">Description</label>
+					<div class="control form__control">
+						<textarea id="description" class="textarea form__textarea" rows="4" th:field="*{description}"
+							placeholder="Short description..."></textarea>
+					</div>
+				</div>
+				<p class="help is-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+			</form>
+
+			<div class="btn-menu page-actions form__actions">
+				<button class="btn pos" type="submit" form="institutionEditForm" aria-label="Save changes">
+					<img th:src="@{/images/btn/save.svg}" src="../../static/images/btn/save.svg" alt=""
+						aria-hidden="true">
+					Save Changes
+				</button>
+
+				<a th:href="@{'/u/institution/' + ${institution.id} + '/'}"
+					class="btn neutral" role="button" aria-label="Cancel">
+					<img th:src="@{/images/btn/cancel.svg}" src="../../static/images/btn/cancel.svg" alt=""
+						aria-hidden="true">
+					Cancel
+				</a>
+			</div>
+
+		</div>
+	</div>
+</body>
+
+</html>

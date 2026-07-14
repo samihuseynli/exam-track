@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title>Topics</title>
+</head>
+<body>
+<div layout:fragment="page-content">
+	<div class="container">
+		<h1 class="title is-1">All Topics</h1>
+
+		<div th:if="${deleted}" class="notification is-success is-light">
+			Topic deleted successfully.
+		</div>
+
+		<div th:if="${topics.isEmpty()}" class="notification is-light">
+			You have no topics created.
+		</div>
+
+		<div th:unless="${topics.isEmpty()}">
+			<table class="table is-fullwidth is-striped">
+				<thead>
+				<tr>
+					<th>Title</th>
+					<th>Exam</th>
+					<th>Progress (%)</th>
+					<th class="has-text-right">Actions</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr th:each="topic : ${topics}">
+					<td th:text="${topic.title}"></td>
+					<td th:text="${topic.exam.course.name}"></td>
+					<td th:text="${topic.progress}"></td>
+					<td class="has-text-right">
+						<a th:href="@{/u/topic/{id}/(id=${topic.id})}" class="button is-small is-link">Details</a>
+					</td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+</body>
+</html>

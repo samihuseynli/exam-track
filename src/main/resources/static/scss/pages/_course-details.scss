@@ -1,0 +1,146 @@
+@use "../util/" as *;
+
+/* Wrapper for the Course Details layout */
+.course-details-page {
+  padding-right: 30px;
+
+  /* The blocks used on this page */
+  .details-block {
+    @include breakpoint-above("large") {
+      border-right: $border;
+      padding-right: 1.5rem;
+    }
+  }
+
+  .details-block,
+  .exams-block,
+  .grades-block {
+    max-width: 100%;
+
+    /* Normalize vertical spacing for headers */
+    h1,
+    h2,
+    h3 {
+      margin-bottom: 0.5rem;
+      font-weight: $font-weight-bold;
+    }
+
+    /* Remove unwanted table top margin */
+    table {
+      margin-top: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+
+  /* ===== TOP ROW: Details (left) + Grades (right) ===== */
+  .top-section {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+
+    /* CRITICAL: allow flex children (tables) to shrink */
+    .main-content,
+    .sidebar {
+      min-width: 0;
+
+    }
+
+    .main-content {
+      flex: 2 1 0;
+    }
+
+    .sidebar {
+      flex: 1 1 0;
+    }
+
+    /* FULL VIEW: remove divider styling from grades so it doesn't draw up top */
+    .grades-block.sub-section {
+      border-top: 0 !important;
+      padding-top: 0 !important;
+      margin-top: 0 !important;
+    }
+
+    /* Make grades table shrink properly inside flex */
+    .grades-block .list-table.course-details.grades {
+      width: 100%;
+      max-width: 100%;
+      table-layout: fixed;
+    }
+
+    .grades th,
+    .grades td {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fix "cut off" in Actions column caused by double padding */
+    .list-table.course-details {
+      .actions-wrapper {
+        padding: 0;
+      }
+
+      th.actions-column,
+      td.actions-column {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+    }
+
+    /* Stack on smaller screens: Details -> Grades */
+    @include breakpoint-below("large") {
+      flex-direction: column;
+
+      .main-content,
+      .sidebar {
+        width: 100%;
+      }
+
+      /* SHRINK VIEW: restore divider styling for grades when stacked */
+      .grades-block.sub-section {
+        border-top: $border !important;
+        padding-top: 1.5rem !important;
+        margin-top: 1.5rem !important;
+      }
+    }
+  }
+
+  /* ===== EXAMS: full width below ===== */
+  .exams-full {
+    margin-top: 2.5rem;
+
+    /* Divider before exams (full width) */
+    border-top: $border;
+    padding-top: 1.5rem;
+
+    /* Ensure the exams table behaves nicely */
+    .list-table.course-details.exam {
+      width: 100%;
+      max-width: 100%;
+      table-layout: fixed;
+    }
+
+    .exam th,
+    .exam td {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fix "cut off" in Actions column caused by double padding */
+    .list-table.course-details {
+      .actions-wrapper {
+        padding: 0;
+      }
+
+      th.actions-column,
+      td.actions-column {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+    }
+  }
+}

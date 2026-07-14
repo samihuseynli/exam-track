@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+	<title th:text="${institution.name} + ' - Institution Details'">Institution Details</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content" class="page-content">
+		<div class="container">
+
+			<!-- Title + Back -->
+			<section class="main-section">
+				<div class="page-titlebar">
+					<h1 class="title is-1 mb-0" th:text="${institution.name}">Institution Name</h1>
+
+					<div class="page-titlebar__actions">
+						<a th:href="@{/u/institution/}" class="page-actions btn single back" role="button">
+							<img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+								aria-hidden="true">
+							Back
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<div th:if="${institution_edited}" class="notification is-success is-light">
+				Institution details were successfully saved.
+			</div>
+
+			<!-- Details -->
+			<section>
+				<div class="details institution">
+					<table>
+						<tbody>
+							<tr class="detail-row detail-row--wrap">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/description.svg}"
+										src="../../static/images/details/description.svg" alt="" aria-hidden="true">
+									DESCRIPTION
+								</th>
+								<td th:text="${institution.description} ?: '—'">Institution description...</td>
+							</tr>
+
+							<tr class="detail-row detail-row--wrap">
+								<th>
+									<img class="detail-icon" th:src="@{/images/details/members.svg}"
+										src="../../static/images/details/members.svg" alt="" aria-hidden="true">
+									MEMBERS
+								</th>
+								<td>
+									<span th:if="${#lists.isEmpty(institution.members)}">No members</span>
+
+									<ul class="members" th:if="${!#lists.isEmpty(institution.members)}">
+										<li th:each="member : ${institution.members}" th:text="${member.username}">
+											Member Name
+										</li>
+									</ul>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div th:if="${member_removed}" class="notification is-success is-light">
+					You left the institution.
+				</div>
+				<div th:if="${member_added}" class="notification is-success is-light">
+					You joined the institution
+				</div>
+
+				<br>
+
+
+				<!-- Actions -->
+				<div class="btn-menu page-actions">
+					<!-- Owner: Edit / Delete -->
+					<div th:if="${isOwner}" style="display: contents;">
+						<a sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+							th:href="@{'/u/institution/' + ${institution.id} + '/edit'}" class="btn pos" role="button">
+							<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg" alt=""
+								aria-hidden="true">
+							Edit
+						</a>
+
+						<form sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+							th:action="@{'/u/institution/' + ${institution.id} + '/delete'}" method="post"
+							onsubmit="return getDeleteConfirmation('institution');"
+							style="display:inline;">
+							<button type="submit" class="btn neg">
+								<img th:src="@{/images/btn/delete.svg}" src="../../static/images/btn/delete.svg" alt=""
+									aria-hidden="true">
+								Delete
+							</button>
+						</form>
+					</div>
+
+					<!-- Non-owner: Join / Leave -->
+					<form sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+						th:if="${!isMember}" th:action="@{'/u/institution/' + ${institution.id} + '/addmember'}"
+						method="post" style="display:inline;">
+						<button type="submit" class="btn pos">
+							<img th:src="@{/images/btn/save.svg}" src="../../static/images/btn/save.svg" alt=""
+								aria-hidden="true">
+							Join
+						</button>
+					</form>
+
+					<form sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+						th:if="${isMember and not isOwner}" th:action="@{'/u/institution/' + ${institution.id} + '/removemember'}"
+						method="post" style="display:inline;" onsubmit="return getLeaveConfirmation('institution');">
+						<button type="submit" class="btn neutral">
+							<img th:src="@{/images/btn/cancel.svg}" src="../../static/images/btn/cancel.svg" alt=""
+								aria-hidden="true">
+							Leave
+						</button>
+					</form>
+				</div>
+			</section>
+
+			<!-- Course Templates -->
+			<section class="sub-section course-templates">
+
+				<div class="page-titlebar">
+					<h2 class="title is-3 mb-0">Course Templates</h2>
+
+					<div class="page-titlebar__actions">
+						<a sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+							th:if="${isMember}"
+							th:href="@{'/u/institution/' + ${institution.id} + '/courseTemplate/create'}"
+							class="page-actions btn single add" role="button">
+							<img th:src="@{/images/btn/add.svg}" src="../../static/images/btn/add.svg" alt=""
+								aria-hidden="true">
+							Create
+						</a>
+					</div>
+				</div>
+				<div th:if="${course_template_deleted}" class="notification is-success is-light">
+					Course template was successfully deleted.
+				</div>
+
+				<p th:if="${#lists.isEmpty(courseTemplates)}">No course templates available.</p>
+
+				<table class="list-table course">
+					<colgroup>
+						<col class="abbr">
+						<col class="name">
+						<col class="actions">
+					</colgroup>
+					<thead>
+					<tr>
+						<th>Abbr.</th>
+						<th>Name</th>
+						<th class="actions-column">Actions</th>
+					</tr>
+					</thead>
+					<tbody>
+					<tr th:each="courseTemplate : ${courseTemplates}">
+						<td th:text="${courseTemplate.abbreviation}"></td>
+						<td th:text="${courseTemplate.name}"></td>
+						<td class="actions-column">
+							<div class="actions-wrapper">
+								<a class="action-button acquire" th:href="@{'/u/courseTemplate/' + ${courseTemplate.id} + '/acquire'}">
+									<img th:src="@{/images/btn/black_add.svg}" alt=" ">
+									Acquire
+								</a>
+								<a
+									sec:authorize="hasAnyRole('ROLE_INSTITUTION','ROLE_ADMIN')"
+									th:if="${isOwner or #authentication.principal != null and courseTemplate.owner.id == #authentication.principal.user.id}"
+									class="action-button view" th:href="@{/u/courseTemplate/{id}/(id=${courseTemplate.id})}">
+									<img th:src="@{/images/actions/search.svg}" alt=" "> View
+								</a>
+							</div>
+						</td>
+					</tr>
+					</tbody>
+				</table>
+
+			</section>
+
+		</div>
+	</div>
+</body>
+
+</html>

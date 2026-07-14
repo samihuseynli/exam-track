@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title>Exams</title>
+</head>
+<body>
+<div layout:fragment="page-content">
+	<div class="container">
+		<h1 class="title is-1">All Exams</h1>
+
+		<div th:if="${exams.isEmpty()}" class="notification is-light">
+			You have no exams scheduled.
+		</div>
+
+		<div th:unless="${exams.isEmpty()}">
+			<table class="table is-striped is-fullwidth">
+				<thead>
+				<tr>
+					<th>Date</th>
+					<th>Course</th>
+					<th>Description</th>
+					<th class="has-text-right">Actions</th>
+				</tr>
+				</thead>
+				<tbody>
+				<tr th:each="exam : ${exams}">
+					<td th:text="${#temporals.format(exam.date, 'yyyy-MM-dd HH:mm')}"></td>
+					<td th:text="${exam.course.name}"></td>
+					<td class="is-clipped"
+						style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+						th:text="${exam.description} ?: '—'"></td>
+
+					<td class="has-text-right">
+						<a th:href="@{/u/exam/{id}/(id=${exam.id})}" class="button is-link is-small">Details</a>
+					</td>
+				</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+</body>
+</html>

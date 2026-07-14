@@ -1,0 +1,169 @@
+@use "../util/index" as *;
+@use "sass:color";
+
+.profile-page {
+  padding-bottom: 3rem;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .title {
+    font-size: $font-size7;
+    font-weight: $font-weight-bold;
+    color: $text-darkBlue;
+    margin-bottom: 2.5rem;
+  }
+
+  .profile-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .card {
+    background-color: $white;
+    padding: 2rem;
+    border-radius: $border-radius;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border: 1px solid $lightGrey;
+  }
+
+  h2 {
+    font-size: $font-size6;
+    font-weight: $font-weight-semibold;
+    color: $text-darkBlue;
+    margin-bottom: 1.5rem;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .material-symbols-outlined {
+      color: $darkGrey;
+      font-size: 24px;
+    }
+
+    span {
+      font-size: $font-size4;
+      color: $darkGrey;
+
+      &.username {
+        font-weight: $font-weight-med;
+        color: $text-darkBlue;
+      }
+    }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 0; // gap is used on the form instead
+  }
+
+  label {
+    display: block;
+    font-size: $font-size3;
+    font-weight: $font-weight-med;
+    color: $darkGrey;
+    margin-bottom: 0.5rem;
+  }
+
+  .input {
+    max-width: 28rem;
+    width: 100%;
+    // Use existing .input styles and override padding
+    padding: 0.5rem 0.75rem;
+  }
+
+  .btn-update-password {
+    background-color: $lightBlue;
+    color: $white;
+    font-weight: $font-weight-semibold;
+    padding: 0.75rem 1.5rem;
+    border-radius: $border-radius;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    width: fit-content;
+
+    &:hover {
+        background-color: color.adjust($lightBlue, $lightness: -10%);
+    }
+  }
+
+  .timetable-sync-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    @include breakpoint-above("small") {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .sync-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    .material-symbols-outlined {
+      color: $darkGrey;
+    }
+
+    p {
+      color: $text-darkBlue;
+    }
+  }
+
+  .ical-link-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+
+    @include breakpoint-above("small") {
+      width: auto;
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .input {
+      font-size: $font-size3;
+      color: $darkGrey;
+    }
+  }
+
+  .btn-copy, .btn-regenerate {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid $lightGrey;
+    color: $text-darkBlue;
+    background-color: $white;
+    font-weight: $font-weight-semibold;
+    padding: 0.75rem 1rem;
+    border-radius: $border-radius;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+    .material-symbols-outlined {
+        font-size: $font-size3;
+    }
+  }
+}

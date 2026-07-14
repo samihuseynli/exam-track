@@ -1,0 +1,338 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+	<changeSet author="jaburjak (generated)" id="1737894945449-1">
+		<createTable tableName="user">
+			<column autoIncrement="true" name="id" type="BIGINT">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="userPK"/>
+			</column>
+			<column name="password" type="VARCHAR(255)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="username" type="VARCHAR(255)">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+	<changeSet author="jaburjak (generated)" id="1737894945449-2">
+		<addUniqueConstraint columnNames="username" constraintName="uc_user_username" tableName="user"/>
+	</changeSet>
+	<changeSet author="jaburjak (generated)" id="1737897145878-1">
+		<createTable tableName="course">
+			<column autoIncrement="true" name="id" type="BIGINT">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="coursePK"/>
+			</column>
+			<column name="abbreviation" type="VARCHAR(255)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="name" type="VARCHAR(255)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="owner_id" type="BIGINT">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+	<changeSet author="jaburjak (generated)" id="1737897145878-2">
+		<addForeignKeyConstraint baseColumnNames="owner_id" baseTableName="course" constraintName="fk_course_owner_id" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user" validate="true"/>
+	</changeSet>
+	<changeSet author="jaburjak (generated)" id="1738744273002-1">
+		<addColumn tableName="user">
+			<column name="role" type="smallint">
+				<constraints nullable="false"/>
+			</column>
+		</addColumn>
+	</changeSet>
+	<changeSet author="dariy (generated)" id="1743538610032-1">
+		<createTable tableName="exam">
+			<column autoIncrement="true" name="id" type="BIGINT">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="examPK"/>
+			</column>
+			<column name="date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+				<constraints nullable="false"/>
+			</column>
+			<column name="related_course_id" type="BIGINT">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+	<changeSet author="dariy (generated)" id="1743538610032-2">
+		<addForeignKeyConstraint baseColumnNames="related_course_id" baseTableName="exam" constraintName="fk_course_id" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="course" validate="true"/>
+	</changeSet>
+	<changeSet author="shevcpav (generated)" id="1743571707303-1">
+		<createTable tableName="grade">
+			<column name="id" type="BIGINT">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="gradePK"/>
+			</column>
+			<column name="course_id" type="BIGINT"/>
+			<column name="exam_id" type="BIGINT"/>
+			<column name="grade" type="CHAR(1)"/>
+			<column name="passed" type="BOOLEAN"/>
+			<column name="points" type="BIGINT"/>
+		</createTable>
+	</changeSet>
+	<changeSet author="shevcpav (generated)" id="1743571707303-2">
+		<addForeignKeyConstraint baseColumnNames="course_id" baseTableName="grade" constraintName="fk_grade_course" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="course" validate="true"/>
+	</changeSet>
+	<changeSet author="shevcpav (generated)" id="1743571707303-3">
+		<addForeignKeyConstraint baseColumnNames="exam_id" baseTableName="grade" constraintName="fk_grade_exam" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="exam" validate="true"/>
+	</changeSet>
+	<changeSet author="shevcpav (generated)" id="1743573581417-1">
+		<createTable tableName="topic">
+			<column name="id" type="BIGINT">
+				<constraints nullable="false" primaryKey="true" primaryKeyName="topicPK"/>
+			</column>
+			<column name="description" type="VARCHAR(255)"/>
+			<column name="exam_id" type="BIGINT"/>
+			<column name="progress" type="FLOAT(53)">
+				<constraints nullable="false"/>
+			</column>
+			<column name="title" type="VARCHAR(255)">
+				<constraints nullable="false"/>
+			</column>
+		</createTable>
+	</changeSet>
+	<changeSet author="shevcpav (generated)" id="1743573581417-2">
+		<addForeignKeyConstraint baseColumnNames="exam_id" baseTableName="topic" constraintName="fk_topic_exam" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="exam" validate="true"/>
+	</changeSet>
+    <changeSet author="chashdmy (generated)" id="1743624833819-1">
+        <createTable tableName="goal">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="goalPK"/>
+            </column>
+            <column name="end" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="start" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="topic_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="chashdmy (generated)" id="1743624833819-2">
+        <addUniqueConstraint columnNames="topic_id" constraintName="UC_GOALTOPIC_ID_COL" tableName="goal"/>
+    </changeSet>
+    <changeSet author="chashdmy (generated)" id="1743624833819-3">
+        <addForeignKeyConstraint baseColumnNames="topic_id" baseTableName="goal" constraintName="fk_topic_id" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="topic" validate="true"/>
+    </changeSet>
+	<changeSet id="make-grade-id-autoincrement" author="shevcpav">
+		<addAutoIncrement
+			tableName="grade"
+			columnName="id"
+			columnDataType="BIGINT"/>
+	</changeSet>
+	<changeSet id="make-topic-id-autoincrement" author="shevcpav">
+		<addAutoIncrement
+			tableName="topic"
+			columnName="id"
+			columnDataType="BIGINT"/>
+	</changeSet>
+    <changeSet author="shevcpav (generated)" id="1744382012699-1">
+        <modifyDataType columnName="abbreviation" newDataType="varchar(12)" tableName="course"/>
+    </changeSet>
+    <changeSet author="shevcpav (generated)" id="1744382012699-2">
+        <modifyDataType columnName="name" newDataType="varchar(128)" tableName="course"/>
+    </changeSet>
+    <changeSet author="shevcpav (generated)" id="1744382012699-3">
+        <modifyDataType columnName="username" newDataType="varchar(32)" tableName="user"/>
+    </changeSet>
+	<changeSet author="shevcpav" id="change-topic-description-datatype">
+		<modifyDataType columnName="description" newDataType="text" tableName="topic"/>
+	</changeSet>
+	<changeSet author="shevcpav" id="add-not-null-constraint-on-topic-exam-id">
+		<addNotNullConstraint
+			tableName="topic"
+			columnName="exam_id"
+			columnDataType="bigint"/>
+	</changeSet>
+    <changeSet author="dariy (generated)" id="1746564627379-1">
+        <addColumn tableName="exam">
+            <column name="description" type="TEXT"/>
+        </addColumn>
+	</changeSet>
+    <changeSet author="shevcpav (generated)" id="1745071807093-1">
+        <addUniqueConstraint columnNames="exam_id" constraintName="UC_GRADEEXAM_ID_COL" tableName="grade"/>
+    </changeSet>
+    <changeSet author="shevcpav (generated)" id="1746999079617-1">
+        <addColumn tableName="grade">
+            <column name="date" type="timestamp(6)" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="shevcpav (generated)" id="1746999079617-2">
+        <addColumn tableName="grade">
+            <column name="description" type="TEXT"/>
+        </addColumn>
+    </changeSet>
+
+	<changeSet id="1-drop-old-fk" author="yourname">
+		<dropForeignKeyConstraint
+			baseTableName="course"
+			constraintName="fk_course_owner_id"/>
+		<addForeignKeyConstraint
+			constraintName="fk_course_owner_id"
+			baseTableName="course"
+			baseColumnNames="owner_id"
+			referencedTableName="user"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+
+		<dropForeignKeyConstraint
+			baseTableName="exam"
+			constraintName="fk_course_id"/>
+		<addForeignKeyConstraint
+			constraintName="fk_course_id"
+			baseTableName="exam"
+			baseColumnNames="related_course_id"
+			referencedTableName="course"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+
+		<dropForeignKeyConstraint
+			baseTableName="grade"
+			constraintName="fk_grade_course"/>
+		<addForeignKeyConstraint
+			constraintName="fk_grade_course"
+			baseTableName="grade"
+			baseColumnNames="course_id"
+			referencedTableName="course"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+
+		<dropForeignKeyConstraint
+			baseTableName="grade"
+			constraintName="fk_grade_exam"/>
+		<addForeignKeyConstraint
+			constraintName="fk_grade_exam"
+			baseTableName="grade"
+			baseColumnNames="exam_id"
+			referencedTableName="exam"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+
+		<dropForeignKeyConstraint
+			baseTableName="topic"
+			constraintName="fk_topic_exam"/>
+		<addForeignKeyConstraint
+			constraintName="fk_topic_exam"
+			baseTableName="topic"
+			baseColumnNames="exam_id"
+			referencedTableName="exam"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+
+		<dropForeignKeyConstraint
+			baseTableName="goal"
+			constraintName="fk_topic_id"/>
+		<addForeignKeyConstraint
+			constraintName="fk_topic_id"
+			baseTableName="goal"
+			baseColumnNames="topic_id"
+			referencedTableName="topic"
+			referencedColumnNames="id"
+			onDelete="CASCADE"/>
+	</changeSet>
+
+    <changeSet author="dariy (generated)" id="1759879236360-1">
+        <createTable tableName="course_template">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="course_templatePK"/>
+            </column>
+            <column name="abbreviation" type="VARCHAR(12)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="institution_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-2">
+        <createTable tableName="exam_template">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="exam_templatePK"/>
+            </column>
+            <column name="date" type="TIMESTAMP(6) WITHOUT TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="related_course_template_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-3">
+        <createTable tableName="institution">
+            <column autoIncrement="true" name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="institutionPK"/>
+            </column>
+            <column name="description" type="TEXT"/>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="owner_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-4">
+        <createTable tableName="institution_user">
+            <column name="institution_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="members_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-5">
+        <addForeignKeyConstraint baseColumnNames="institution_id" baseTableName="institution_user" constraintName="FK6gsths7jyeuc60bo5at9c8yw3" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="institution" validate="true"/>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-6">
+        <addForeignKeyConstraint baseColumnNames="members_id" baseTableName="institution_user" constraintName="FKh15q61ifckpdbutf27o21vxt1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user" validate="true"/>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-7">
+        <addForeignKeyConstraint baseColumnNames="related_course_template_id" baseTableName="exam_template" constraintName="fk_course_template_id" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="course_template" validate="true"/>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-8">
+        <addForeignKeyConstraint baseColumnNames="institution_id" baseTableName="course_template" constraintName="fk_institution_id" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="institution" validate="true"/>
+    </changeSet>
+    <changeSet author="dariy (generated)" id="1759879236360-9">
+        <addForeignKeyConstraint baseColumnNames="owner_id" baseTableName="institution" constraintName="fk_owner_institution" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user" validate="true"/>
+	</changeSet>
+
+    <changeSet author="chashdmy (generated)" id="1759873299733-1">
+        <addColumn tableName="user">
+            <column name="icaluuid" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="chashdmy (generated)" id="1759873644871-1">
+        <addColumn tableName="user">
+            <column name="i_caluuid" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="chashdmy (generated)" id="1759873644871-2">
+        <dropColumn columnName="icaluuid" tableName="user"/>
+	</changeSet>
+    <changeSet author="kuiseye (generated)" id="1760549274727-2">
+        <addColumn tableName="exam_template">
+            <column name="description" type="TEXT"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="kuiseye (generated)" id="1760549274727-1">
+        <modifyDataType columnName="name" newDataType="varchar(128)" tableName="course_template"/>
+    </changeSet>
+    <changeSet author="kuiseye (generated)" id="1761403742654-1">
+        <addColumn tableName="course_template">
+            <column name="owner_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    <changeSet author="kuiseye (generated)" id="1761403742654-2">
+        <addForeignKeyConstraint baseColumnNames="owner_id" baseTableName="course_template" constraintName="fk_course_template_owner_id" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user" validate="true"/>
+    </changeSet>
+</databaseChangeLog>

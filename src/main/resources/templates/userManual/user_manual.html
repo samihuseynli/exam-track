@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  xmlns:th="http://www.thymeleaf.org"
+	  layout:decorate="~{layout}">
+<head>
+	<title>User Manual</title>
+</head>
+<body>
+<div layout:fragment="page-content">
+	<div class="container">
+		<section class="main-section">
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0">User Manual</h1>
+			</div>
+		</section>
+
+		<section class="content">
+			<h2>Welcome to ExamTrack!</h2>
+			<p>This guide will help you get started with using the application.</p>
+
+			<h3>1. Courses</h3>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/course_header.webp}"
+					 src="../../static/images/manual/course_header.webp">
+				<img th:src="@{/images/manual/course_page.webp}"
+					 src="../../static/images/manual/course_page.webp">
+			</div>
+
+			<p>In the "Courses" section, you can manage all your academic courses. You can create, view, edit, and
+				delete courses. Each course should have a unique abbreviation and a descriptive name.</p>
+
+			<h3>2. Exams</h3>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/exam_create.webp}"
+					 src="../../static/images/manual/exam_create.webp">
+				<img th:src="@{/images/manual/exam_creation.webp}"
+					 src="../../static/images/manual/exam_creation.webp">
+			</div>
+
+			<p>Once you have courses, you can add exams for them. Go to a course's detail page by clicking the view
+				button to add an exam. You'll need to provide a date and time. Click on calendar icon to choose a date.
+				You can also add an optional description.</p>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/exam_page.webp}"
+					 src="../../static/images/manual/exam_page.webp">
+			</div>
+
+			<p>The "Exams" link in the main navigation takes you to a list of your upcoming exams, so you can always see
+				what's next.</p>
+
+			<h3>3. Topics</h3>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/topic_create.webp}"
+					 src="../../static/images/manual/topic_create.webp">
+				<img th:src="@{/images/manual/topic_creation.webp}"
+					 src="../../static/images/manual/topic_creation.webp">
+			</div>
+
+			<p>To better organize your studying, you can break down the material for an exam into topics. On an exam's
+				detail page, you can add topics, giving each a title, description, and your current progress
+				percentage.</p>
+
+			<h3>4. Study Goals</h3>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/goal_create.webp}"
+					 src="../../static/images/manual/goal_create.webp">
+				<img th:src="@{/images/manual/goal_creation.webp}"
+					 src="../../static/images/manual/goal_creation.webp">
+			</div>
+
+			<p>For each topic, you can set a study goal with a start and end date. This helps you plan your study
+				schedule effectively. You can do this from a topic's detail page.</p>
+
+			<h3>5. Grades</h3>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/grade_course_create.webp}"
+					 src="../../static/images/manual/grade_course_create.webp">
+				<img th:src="@{/images/manual/grade_exam_create.webp}"
+					 src="../../static/images/manual/grade_exam_create.webp">
+			</div>
+			<p>After completing a course or an exam, you can record your grade.</p>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/grade_creation.webp}"
+					 src="../../static/images/manual/grade_creation.webp">
+			</div>
+			<p>Grades can be entered as a letter (A-F), points, or a simple pass/fail evaluation.</p>
+
+			<h3>6. Acquire Course</h3>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/user_course_acquire.webp}"
+					 src="../../static/images/manual/user_course_acquire.webp">
+			</div>
+
+			<p>Institutions allow to share "Course Templates" with users.
+				Course templates are pre-defined courses that you can "acquire" to create new courses in your own list.</p>
+
+			<div class="side-by-side-images">
+				<img th:src="@{/images/manual/course_acquire_exam_create.webp}"
+					 src="../../static/images/manual/course_acquire_exam_create.webp">
+				<img th:src="@{/images/manual/course_acquire_exam_delete.webp}"
+					 src="../../static/images/manual/course_acquire_exam_delete.webp">
+			</div>
+
+			<p>You can "acquire" the exact copy of the "Course Template", but you also have an ability to
+				alter its abbreviation and name instead, as well as add, delete and change the exams dates related to the resulting course
+			</p>
+		</section>
+	</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		
+		// --- Live Sass Compiler settings (Extension: )---
+		"liveSassCompile.settings.formats": [
+			{
+				"format": "expanded",
+				"extensionName": ".css",
+				"savePath": "/src/main/resources/static/css",
+				"savePathSegmentKeys": null,
+				"savePathReplaceSegmentsWith": null
+			}
+		],
+
+		// --- Java project settings ---
+		"java.compile.nullAnalysis.mode": "disabled",
+		"java.configuration.updateBuildConfiguration": "automatic",
+	}
+}

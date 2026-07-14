@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title th:text="'Edit ' + ${courseTemplate.abbreviation}"></title>
+</head>
+
+<body>
+<div layout:fragment="page-content">
+	<div class="container container--narrow">
+
+		<div class="page-titlebar">
+			<h1 class="title is-1 mb-0" th:text="'Edit Course Template'"></h1>
+		</div>
+
+		<form th:action="@{/u/courseTemplate/{id}/edit(id=${courseTemplate.id})}" th:object="${courseTemplateForm}" method="post"
+			  class="form">
+
+			<div class="field form__field form__row">
+				<label class="label form__label" for="abbreviation">Abbreviation</label>
+				<div class="control form__control">
+					<input id="abbreviation" class="input form__input" type="text" th:field="*{abbreviation}" required>
+				</div>
+			</div>
+			<div th:if="${#fields.hasErrors('abbreviation')}">
+				<p th:each="err : ${#fields.errors('abbreviation')}" th:text="${err}" class="help is-danger"></p>
+			</div>
+
+			<div class="field form__field form__row">
+				<label class="label form__label" for="name">Name</label>
+				<div class="control form__control">
+					<input id="name" class="input form__input" type="text" th:field="*{name}" required>
+				</div>
+			</div>
+			<div th:if="${#fields.hasErrors('name')}">
+				<p th:each="err : ${#fields.errors('name')}" th:text="${err}" class="help is-danger"></p>
+			</div>
+
+			<div class="btn-menu page-actions form__actions">
+				<button class="btn pos" type="submit" aria-label="Save changes">
+					<img th:src="@{/images/btn/save.svg}" src="../../static/images/btn/save.svg" alt=""
+						 aria-hidden="true">
+					Save Changes
+				</button>
+
+				<a th:href="@{/u/courseTemplate/{id}/(id=${id})}" class="btn neutral" role="button" aria-label="Cancel">
+					<img th:src="@{/images/btn/cancel.svg}" src="../../static/images/btn/cancel.svg" alt=""
+						 aria-hidden="true">
+					Cancel
+				</a>
+			</div>
+
+		</form>
+	</div>
+</div>
+</body>
+</html>

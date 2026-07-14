@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title>Change Goal</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container container--narrow">
+
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0">Change Goal</h1>
+			</div>
+
+			<form th:action="@{'/u/goal/' + ${goal.id} + '/edit'}"
+				th:object="${goalForm}"
+				method="post"
+				class="form">
+
+				<div th:if="${#fields.hasGlobalErrors()}" class="notification is-danger">
+					<ul>
+						<li th:each="err : ${#fields.globalErrors()}" th:text="${err}"></li>
+					</ul>
+				</div>
+
+				<!-- Start Date -->
+				<div class="field form__field form__row">
+					<label class="label form__label" for="start">Start Date</label>
+					<div class="control form__control">
+						<input id="start" class="input form__input" type="datetime-local" th:field="*{start}" required/>
+					</div>
+				</div>
+				<p class="help is-danger" th:if="${#fields.hasErrors('start')}" th:errors="*{start}"></p>
+
+				<!-- End Date -->
+				<div class="field form__field form__row">
+					<label class="label form__label" for="end">End Date</label>
+					<div class="control form__control">
+						<input id="end" class="input form__input" type="datetime-local" th:field="*{end}" required/>
+					</div>
+				</div>
+				<p class="help is-danger" th:if="${#fields.hasErrors('end')}" th:errors="*{end}"></p>
+
+				<!-- Actions -->
+				<div class="btn-menu page-actions form__actions">
+					<button class="btn pos" type="submit" aria-label="Save changes">
+						<img th:src="@{/images/btn/save.svg}" src="../../static/images/btn/save.svg" alt=""
+							aria-hidden="true">
+						Save Changes
+					</button>
+
+					<a th:href="@{/u/topic/{id}/(id=${goal.topic.id})}" class="btn neutral" role="button"
+						aria-label="Cancel">
+						<img th:src="@{/images/btn/cancel.svg}" src="../../static/images/btn/cancel.svg" alt=""
+							aria-hidden="true">
+						Cancel
+					</a>
+				</div>
+
+			</form>
+		</div>
+	</div>
+</body>
+</html>

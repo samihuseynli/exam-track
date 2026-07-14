@@ -1,0 +1,167 @@
+@use "../util/" as *;
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background-color: $lightBlue;
+    color: $white;
+    padding: 4rem 4rem;
+    border-bottom-left-radius: 100% 50%;
+    border-bottom-right-radius: 100% 50%;
+    margin-bottom: 200px;
+
+    .home.title {
+        color:$white;
+    }
+
+    .inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .text {
+        p {
+            font-size: $font-size4;
+            padding: 30px 0;
+        }
+    }
+
+    .img {
+        @include size(60rem, 40rem);
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+
+    @include breakpoint-between("medium", "large") {
+        margin-bottom: 100px;
+
+        h1 {
+            font-size: $font-size8;
+        }
+
+
+
+        .text p {
+            font-size: $font-size3;
+        }
+
+        .img {
+            @include size(50rem, 30rem);
+        }
+
+    }
+
+    @include breakpoint-below ("medium") {
+
+        @include size(auto, 35rem);
+        text-align: center;
+        border-bottom-left-radius: 80% 30%;
+        border-bottom-right-radius: 80% 30%;
+        margin-bottom: 100px;
+
+        .inner {
+            @include size(auto, 30rem);
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: $font-size6;
+        }
+
+        .text p {
+            font-size: $font-size3;
+        }
+
+
+        .img {
+            display: none;
+        }
+
+        .btn>a {
+            font-size: $font-size3;
+        }
+    }
+
+}
+
+.info {
+    text-align: center;
+    padding-bottom: 150px;
+
+    .text {
+        h2 {
+            padding: 10px 0;
+            color: $darkBlue;
+
+            .highlight {
+                color: $cyan;
+            }
+        }
+
+        p {
+            padding-bottom: 50px;
+        }
+    }
+
+
+    .cards-layout {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        align-items: flex-start;
+        gap: 3rem;
+
+        .card {
+            max-width: 30rem;
+            padding: 30px;
+            border: 1px solid $grey-popup-bg;
+            box-shadow: $greyShadow;
+            background-color: $white;
+
+            img {
+                @include size (4rem);
+                border-radius: 100%;
+                box-shadow: $greyShadow;
+                padding: 10px;
+
+            }
+
+            h3 {
+                color: $darkBlue;
+                padding: 20px 0;
+            }
+        }
+
+
+    }
+
+    @include breakpoint-below ("medium") {
+
+        h2 {
+            font-size: $font-size5;
+        }
+
+
+        .cards-layout {
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            .card {
+                padding: 20px;
+            }
+
+            h3 {
+                font-size: $font-size4;
+            }
+        }
+    }
+}

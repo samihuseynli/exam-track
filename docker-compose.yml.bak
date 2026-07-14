@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:17
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: examtrack
+      POSTGRES_USER: examtrack
+      POSTGRES_PASSWORD: examtrack
+      
+volumes:
+  db-data:

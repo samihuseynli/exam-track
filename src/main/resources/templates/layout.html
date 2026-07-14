@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	<title layout:title-pattern="$CONTENT_TITLE&nbsp;-&nbsp;ExamTrack">
+		ExamTrack
+	</title>
+
+	<link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+		crossorigin="anonymous" referrerpolicy="no-referrer">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+		rel="stylesheet">
+</head>
+
+<body>
+	<div class="page">
+		<header class="header">
+			<button type="button" id="nav-toggle" class="menu">
+				<img th:src="@{/images/open-menu.svg}" src="../static/images/open-menu.svg" class="menu-icon open"
+					alt="open menu" />
+				<img th:src="@{/images/close-menu.svg}" src="../static/images/close-menu.svg" class="menu-icon close"
+					alt="close menu" />
+			</button>
+			<div class="header-logo">
+				<a th:href="@{/}"><img th:src="@{/images/logo-header.svg}" src="../static/images/logo-header.svg" alt="ExamTrack"></a>
+			</div>
+			<nav class="navBar" role="navigation" aria-label="main navigation">
+				<ul>
+					<li><a sec:authorize="isAuthenticated()" th:href="@{/u/exam/upcoming}"
+							class="primary-link">Exams</a>
+					</li>
+					<li><a sec:authorize="isAuthenticated()" th:href="@{/u/course/}" class="primary-link">Courses</a>
+					</li>
+					<li><a sec:authorize="isAuthenticated()" th:href="@{/u/institution/}"
+							class="primary-link">Institutions</a></li>
+					<li><a sec:authorize="isAuthenticated()" th:href="@{/u/manual/}"
+						   class="primary-link">Manual</a></li>
+					<li class="user-menu" sec:authorize="isAuthenticated()">
+						<button type="button" class="user-toggle">
+							<span>Profile</span>
+							<i class="fa-solid fa-chevron-down"></i>
+						</button>
+
+						<ul class="user-dropdown">
+							<li class="user-info">
+								<a th:href="@{/u/user/profile/}">
+									<span th:text="${#authentication.principal.name}">Username</span>
+								</a>
+							</li>
+
+							<li>
+								<form th:action="@{/logout}" method="post">
+									<button type="submit">Logout</button>
+								</form>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<div sec:authorize="hasRole('ROLE_ADMIN')" title="You’re logged in as administrator"><i
+								class="fa-solid fa-crown has-text-warning"></i></div>
+					</li>
+					<li class="nav-logo"><img th:src="@{/images/logo-header.svg}" src="../static/images/logo-header.svg"
+							alt="ExamTrack"></li>
+				</ul>
+				<a sec:authorize="isAnonymous()" th:href="@{/signup}" class="primary-link">Sign Up</a>
+				<a sec:authorize="isAnonymous()" th:href="@{/login}" class="primary-link">Log In</a>
+
+			</nav>
+		</header>
+
+		<div layout:fragment="page-content"></div>
+
+
+		<footer class="footer">
+			<div class=footer-img>
+				<img th:src="@{/images/logo-footer.svg}" src="../static/images/logo-footer.svg" alt="ExamTrack">
+			</div>
+			<span>&copy; ExamTrack 2025</span>
+		</footer>
+	</div>
+	<script th:src="@{/js/menu.js}" src="../static/js/menu.js"></script>
+	<script th:src="@{/js/grades.js}" src="../static/js/grades.js"></script>
+	<script th:src="@{/js/default-date.js}" src="../static/js/default-date.js"></script>
+	<script th:src="@{/js/confirmation.js}"></script>
+</body>
+
+</html>

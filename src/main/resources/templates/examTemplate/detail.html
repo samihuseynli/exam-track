@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<title>Exam Template Detail</title>
+</head>
+
+<body>
+<div layout:fragment="page-content">
+	<div class="container">
+
+		<!-- ===== MAIN SECTION: Exam Details ===== -->
+		<section class="main-section">
+
+			<!-- Exam Details title + Back button -->
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0">Exam Details</h1>
+
+				<div class="page-titlebar__actions">
+					<a th:href="@{/u/courseTemplate/{id}/(id=${examTemplate.getCourse_template().id})}" class="page-actions btn single back"
+					   role="button">
+						<img th:src="@{/images/btn/back.svg}" src="../../static/images/btn/back.svg" alt=""
+							 aria-hidden="true">
+						Back
+					</a>
+				</div>
+			</div>
+
+			<div th:if="${exam_template_edited}" class="notification is-success is-light">
+				Exam template details were successfully saved.
+			</div>
+
+
+			<div class="details exam">
+				<table>
+					<tbody>
+					<tr>
+						<th>
+							<img class="detail-icon" th:src="@{/images/details/date.svg}"
+								 src="../../static/images/details/date.svg" alt="" aria-hidden="true">
+							DATE
+						</th>
+						<td th:text="${#temporals.format(examTemplate.date, 'yyyy-MM-dd HH:mm')}"></td>
+					</tr>
+
+					<tr>
+						<th>
+							<img class="detail-icon" th:src="@{/images/details/course.svg}"
+								 src="../../static/images/details/course.svg" alt="" aria-hidden="true">
+							COURSE
+						</th>
+						<td th:text="${examTemplate.course_template.name}"></td>
+					</tr>
+
+					<tr class="detail-row detail-row--wrap">
+						<th>
+							<img class="detail-icon" th:src="@{/images/details/description.svg}"
+								 src="../../static/images/details/description.svg" alt="" aria-hidden="true">
+							DESCRIPTION
+						</th>
+						<td th:text="${examTemplate.description} ?: '—'"></td>
+					</tr>
+
+					</tbody>
+				</table>
+			</div>
+
+			<!-- Exam actions -->
+			<div class="btn-menu page-actions">
+				<a th:href="@{/u/examTemplate/{id}/edit(id=${examTemplate.id})}" class="btn pos" role="button">
+					<img th:src="@{/images/btn/edit.svg}" src="../../static/images/btn/edit.svg" alt=""
+						 aria-hidden="true">
+					Edit
+				</a>
+
+				<form th:action="@{/u/examTemplate/{id}/delete(id=${examTemplate.id})}" method="post" style="display:inline;" onsubmit="return getDeleteConfirmation('exam template')">
+					<button class="btn neg" type="submit">
+						<img th:src="@{/images/btn/delete.svg}" src="../../static/images/btn/delete.svg" alt=""
+							 aria-hidden="true">
+						Delete
+					</button>
+				</form>
+			</div>
+
+		</section>
+
+	</div>
+</div>
+</body>
+
+</html>

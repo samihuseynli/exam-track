@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+	<title>Add Exam</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container container--narrow">
+
+			<div class="page-titlebar">
+				<h1 class="title is-1 mb-0" th:text="'Add Exam'"></h1>
+			</div>
+
+
+			<form th:action="@{/u/course/{id}/exam/create(id=${course.getId()})}"
+				th:object="${examForm}"
+				method="post"
+				class="form">
+
+				<input type="hidden" name="courseId" th:value="${course.getId()}" />
+
+				<div class="field form__field form__row">
+					<label class="label form__label" for="date">Date and Time</label>
+					<div class="control form__control">
+						<input id="date" class="input form__input" type="datetime-local" th:field="*{date}" required />
+					</div>
+				</div>
+				<p class="help is-danger" th:if="${#fields.hasErrors('date')}" th:errors="*{date}">Date error</p>
+
+				<div class="field form__field form__row">
+					<label class="label form__label" for="description">Description (optional)</label>
+					<div class="control form__control">
+						<textarea id="description" class="textarea form__textarea" th:field="*{description}"
+							placeholder="Description of the exam"></textarea>
+					</div>
+				</div>
+
+				<div class="btn-menu page-actions form__actions">
+					<button class="btn pos" type="submit" aria-label="Add exam">
+						<img th:src="@{/images/btn/save.svg}" src="../../static/images/btn/save.svg" alt=""
+							aria-hidden="true">
+						Add Exam
+					</button>
+
+					<a th:href="@{/u/course/{id}/(id=${course.id})}" class="btn neutral" role="button"
+						aria-label="Cancel">
+						<img th:src="@{/images/btn/cancel.svg}" src="../../static/images/btn/cancel.svg" alt=""
+							aria-hidden="true">
+						Cancel
+					</a>
+				</div>
+
+			</form>
+		</div>
+	</div>
+</body>
+</html>

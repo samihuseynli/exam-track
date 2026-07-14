@@ -1,0 +1,78 @@
+@use '../util' as *;
+
+body {
+  font-family: $font;
+  color: $black;
+  overflow-x: hidden;
+  background-color: $grey-bg;
+}
+
+.page {
+  min-height: 100vh;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.page-content {
+  flex: 1 0 auto;
+}
+
+.inner, .container {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+
+h1 {
+  font-size: $font-size8;
+  color: $darkBlue;
+  @include breakpoint-below("medium") {
+    font-size: $font-size7;
+  }
+}
+h2 {
+  font-size: $font-size6;
+  color: $darkBlue;
+  @include breakpoint-below("medium") {
+    font-size: $font-size5;
+  }
+}
+
+h3 {
+  font-size: $font-size5;
+  color: $darkBlue;
+  @include breakpoint-below("medium") {
+    font-size: $font-size4;
+  }
+}
+
+span.highlight {
+  color: $orange-hero
+}
+
+.is-danger {
+  color: $red-warning;
+}
+
+.notification.is-success {
+  color: $green-success;
+}
+
+.form {
+  .input,
+  .textarea,
+  select {
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+  }
+}
+.form input[type="datetime-local"] {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+}

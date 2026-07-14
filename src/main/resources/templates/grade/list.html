@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Grade List</title>
+</head>
+
+<body>
+	<div layout:fragment="page-content">
+		<div class="container">
+			<div class="is-flex is-justify-content-space-between is-align-items-center mb-4">
+				<h1 class="title is-1 mb-0">Grades</h1>
+				<a href="/u/grade/create/examType" class="button is-success">Create exam grade</a>
+				<a href="/u/grade/create/courseType" class="button is-success">Create course grade</a>
+			</div>
+
+			<table class="table is-bordered is-fullwidth">
+				<thead>
+					<tr>
+						<th>Id</th>
+						<th>Grade Value</th>
+						<th>Type</th>
+						<th>Associated With</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="grade, iterStat : ${grades}">
+						<td th:text="${grade.getId()}">1</td>
+						<td th:text="${grade.getGradeStringValue()}">A</td>
+						<td>
+							<span th:if="${grade.grade != null}">Letter (Character)</span>
+							<span th:if="${grade.passed != null}">Passed (Boolean)</span>
+							<span th:if="${grade.points != null}">Points (Long)</span>
+						</td>
+						<td>
+							<span th:if="${grade.course != null}" th:text="${grade.course.name}">Course Name</span>
+							<span th:if="${grade.exam != null}" th:text="'Exam #' + ${grade.exam.id}">Exam</span>
+						</td>
+						<td>
+							<a th:href="@{'/u/grade/' + ${grade.id} + '/edit'}"
+								class="button is-primary is-small">Edit</a>
+
+							<!-- Form for delete -->
+							<form th:action="@{'/u/grade/' + ${grade.id} + '/delete'}" method="post"
+								style="display:inline;" onsubmit="return getDeleteConfirmation('grade')">
+								<input type="hidden" name="_method" value="delete" />
+								<button type="submit" class="button is-danger is-small">Delete
+								</button>
+							</form>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</body>
+
+</html>
